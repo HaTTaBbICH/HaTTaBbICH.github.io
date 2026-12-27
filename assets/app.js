@@ -3,11 +3,31 @@
 
   const SYMBOLS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT'];
   const COIN_META = {
-    BTCUSDT: { base: 'BTC', quote: 'USDT', label: 'BTC/USDT', iconSrc: 'assets/img/coins/btc.svg', fallbackPrice: 87420, fallbackChg: 2.14, fallbackHigh: 88650, fallbackLow: 85190, fallbackVol: 2140000000, curve: [856,859,857,862,860,865,869,867,871,874,872,877,875,879,881,876,874] },
-    ETHUSDT: { base: 'ETH', quote: 'USDT', label: 'ETH/USDT', iconSrc: 'assets/img/coins/eth.svg', fallbackPrice: 3120.5, fallbackChg: 1.48, fallbackHigh: 3190, fallbackLow: 3040, fallbackVol: 890000000, curve: [305,307,306,309,308,311,310,313,315,314,312,316,318,315,314,313,312] },
-    SOLUSDT: { base: 'SOL', quote: 'USDT', label: 'SOL/USDT', iconSrc: 'assets/img/coins/sol.svg', fallbackPrice: 184.6, fallbackChg: 3.85, fallbackHigh: 189.2, fallbackLow: 176.4, fallbackVol: 540000000, curve: [177,178,176,179,181,180,183,182,185,184,186,188,187,185,186,184,185] },
-    BNBUSDT: { base: 'BNB', quote: 'USDT', label: 'BNB/USDT', iconSrc: 'assets/img/coins/bnb.svg', fallbackPrice: 642.3, fallbackChg: 0.92, fallbackHigh: 651.0, fallbackLow: 633.5, fallbackVol: 320000000, curve: [635,636,638,637,640,639,641,643,642,644,646,645,643,644,643,641,642] }
+    BTCUSDT: { base: 'BTC', quote: 'USDT', label: 'BTC/USDT', iconSrc: 'assets/img/coins/btc.svg', fallbackPrice: 49800, fallbackChg: 0.72, fallbackHigh: 50450, fallbackLow: 48920, fallbackVol: 1420000000, curve: [491,493,492,495,494,497,499,496,498,500,499,501,498,497,499,498,498] },
+    ETHUSDT: { base: 'ETH', quote: 'USDT', label: 'ETH/USDT', iconSrc: 'assets/img/coins/eth.svg', fallbackPrice: 1580, fallbackChg: 0.54, fallbackHigh: 1612, fallbackLow: 1548, fallbackVol: 610000000, curve: [155,156,155,157,156,158,159,157,158,160,159,161,159,158,159,158,158] },
+    SOLUSDT: { base: 'SOL', quote: 'USDT', label: 'SOL/USDT', iconSrc: 'assets/img/coins/sol.svg', fallbackPrice: 60.4, fallbackChg: 1.15, fallbackHigh: 61.9, fallbackLow: 58.8, fallbackVol: 280000000, curve: [59.1,59.4,59.2,59.7,59.5,60.0,60.3,59.9,60.2,60.6,60.4,60.9,60.5,60.3,60.6,60.5,60.4] },
+    BNBUSDT: { base: 'BNB', quote: 'USDT', label: 'BNB/USDT', iconSrc: 'assets/img/coins/bnb.svg', fallbackPrice: 468.5, fallbackChg: 0.42, fallbackHigh: 474.0, fallbackLow: 461.2, fallbackVol: 195000000, curve: [463,464,463,466,465,467,469,468,469,471,470,472,470,469,470,469,468.5] }
   };
+
+  const BINANCE_HOSTS = [
+    { name: 'Binance', rest: 'https://api.binance.com', ws: 'wss://stream.binance.com:9443' },
+    { name: 'Binance.US', rest: 'https://api.binance.us', ws: 'wss://stream.binance.us:9443' }
+  ];
+  const CG_MAP = {
+    bitcoin: 'BTCUSDT',
+    ethereum: 'ETHUSDT',
+    solana: 'SOLUSDT',
+    binancecoin: 'BNBUSDT'
+  };
+  const KRAKEN_MAP = {
+    XXBTZUSD: 'BTCUSDT',
+    XBTUSD: 'BTCUSDT',
+    XETHZUSD: 'ETHUSDT',
+    ETHUSD: 'ETHUSDT',
+    SOLUSD: 'SOLUSDT'
+  };
+  let activeFeed = { name: 'Binance', rest: BINANCE_HOSTS[0].rest, ws: BINANCE_HOSTS[0].ws, mode: 'binance' };
+  let fallbackPollTimer = null;
 
   const GEAR_SVG = '<svg class="rw-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 
@@ -180,6 +200,7 @@
     try {
       localStorage.setItem('appLang', valid);
     } catch (_) {}
+    updateFeedBadge();
   }
 
   function initLanguage() {
@@ -267,6 +288,19 @@
     );
   }
 
+  function updateFeedBadge() {
+    const label = activeFeed.name + ' Live';
+    document.querySelectorAll('[data-i18n="ticker-live"]').forEach((el) => {
+      el.textContent = label;
+    });
+  }
+
+  function getFeedIcon() {
+    if (activeFeed.mode === 'kraken') return 'assets/img/exchanges/kraken.webp';
+    if (activeFeed.mode === 'binance') return 'assets/img/exchanges/binance.webp';
+    return 'assets/img/app-icon.webp';
+  }
+
   function renderStudio() {
     const container = document.getElementById('demoWidgetCard');
     if (!container) return;
@@ -278,6 +312,8 @@
     const alpha = (studio.opacity / 100).toFixed(2);
     const lightAlpha = Math.max(0.62, studio.opacity / 100).toFixed(2);
     const trendCls = isUp ? 'up' : 'down';
+    const feedIco = getFeedIcon();
+    const feedName = activeFeed.name.toUpperCase();
 
     if (studio.format === 'glass') {
       const bg = isLight
@@ -321,7 +357,7 @@
             `<div class="rw-long-time">${timeNowStr(true)}</div>` +
           `</div>` +
           `<div class="rw-long-right">` +
-            `<div class="rw-long-pair"><img src="assets/img/exchanges/binance.webp" alt="" width="15" height="15"><span>${meta.label}</span></div>` +
+            `<div class="rw-long-pair"><img src="${feedIco}" alt="" width="15" height="15"><span>${meta.label}</span></div>` +
             GEAR_SVG +
           `</div>` +
         `</div>`;
@@ -337,7 +373,7 @@
     container.innerHTML =
       `<div class="rw-linepro ${isLight ? 'is-light' : ''}" style="background:${bg};">` +
         `<div class="rw-lp-head">` +
-          `<span class="rw-lp-ex"><img src="assets/img/exchanges/binance.webp" alt="" width="16" height="16"><span>BINANCE · 1 DAY</span></span>` +
+          `<span class="rw-lp-ex"><img src="${feedIco}" alt="" width="16" height="16"><span>${feedName} · 1 DAY</span></span>` +
           `<span class="rw-lp-ex"><span>${timeNowStr(false)}</span>${GEAR_SVG}</span>` +
         `</div>` +
         `<div class="rw-lp-body">` +
@@ -355,9 +391,21 @@
       `</div>`;
   }
 
-  async function fetchKlines(sym) {
+  async function fetchWithTimeout(url, ms) {
+    if (typeof AbortController === 'undefined') return fetch(url);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms || 4500);
     try {
-      const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=${sym}&interval=1h&limit=24`);
+      return await fetch(url, { signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function fetchKlines(sym) {
+    if (activeFeed.mode !== 'binance' || !activeFeed.rest) return;
+    try {
+      const r = await fetchWithTimeout(`${activeFeed.rest}/api/v3/klines?symbol=${sym}&interval=1h&limit=24`, 4500);
       if (!r.ok) return;
       const rows = await r.json();
       if (Array.isArray(rows) && rows.length > 2) {
@@ -408,17 +456,15 @@
     }
 
     renderStudio();
-    fetchKlines(studio.symbol);
   }
 
-  async function loadInitialMarket() {
-    SYMBOLS.forEach(renderTickerRow);
+  async function tryBinanceHost(host) {
     try {
-      const url = `https://api.binance.com/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(SYMBOLS))}`;
-      const r = await fetch(url);
-      if (!r.ok) return;
+      const url = `${host.rest}/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(SYMBOLS))}`;
+      const r = await fetchWithTimeout(url, 4500);
+      if (!r.ok) return false;
       const list = await r.json();
-      if (!Array.isArray(list)) return;
+      if (!Array.isArray(list) || !list.length) return false;
       list.forEach((item) => {
         const st = marketState[item.symbol];
         if (!st) return;
@@ -430,20 +476,120 @@
         st.vol = parseFloat(item.quoteVolume) || st.vol;
         renderTickerRow(item.symbol);
       });
+      activeFeed = { name: host.name, rest: host.rest, ws: host.ws, mode: 'binance' };
+      updateFeedBadge();
       saveMarketCache(true);
       renderStudio();
-    } catch (_) {}
+      fetchKlines(studio.symbol);
+      connectBinanceStream(host.ws);
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
-  function connectBinanceStream() {
+  async function tryCoinGecko(isPoll) {
+    try {
+      const url = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,binancecoin&sparkline=true';
+      const r = await fetchWithTimeout(url, 5500);
+      if (!r.ok) return false;
+      const list = await r.json();
+      if (!Array.isArray(list) || !list.length) return false;
+      list.forEach((item) => {
+        const sym = CG_MAP[item.id];
+        const st = sym && marketState[sym];
+        if (!st) return;
+        const p = Number(item.current_price);
+        if (!Number.isFinite(p)) return;
+        st.prevPrice = st.price;
+        st.price = p;
+        if (Number.isFinite(Number(item.price_change_percentage_24h))) st.chg = Number(item.price_change_percentage_24h);
+        if (Number.isFinite(Number(item.high_24h))) st.high = Number(item.high_24h);
+        if (Number.isFinite(Number(item.low_24h))) st.low = Number(item.low_24h);
+        if (Number.isFinite(Number(item.total_volume))) st.vol = Number(item.total_volume);
+        const spark = item.sparkline_in_7d && item.sparkline_in_7d.price;
+        if (Array.isArray(spark) && spark.length > 2) st.klines = spark.slice(-24);
+        renderTickerRow(sym);
+      });
+      if (!isPoll) {
+        activeFeed = { name: 'Market', rest: null, ws: null, mode: 'coingecko' };
+        updateFeedBadge();
+        startFallbackPoll(() => tryCoinGecko(true), 45000);
+      }
+      saveMarketCache(true);
+      renderStudio();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function tryKraken(isPoll) {
+    try {
+      const url = 'https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD,SOLUSD';
+      const r = await fetchWithTimeout(url, 5000);
+      if (!r.ok) return false;
+      const data = await r.json();
+      const res = data && data.result;
+      if (!res || typeof res !== 'object') return false;
+      let updated = false;
+      Object.keys(res).forEach((k) => {
+        const sym = KRAKEN_MAP[k];
+        const st = sym && marketState[sym];
+        const row = res[k];
+        if (!st || !row || !row.c) return;
+        const close = parseFloat(row.c[0]);
+        const open = parseFloat(row.o);
+        if (!Number.isFinite(close)) return;
+        st.prevPrice = st.price;
+        st.price = close;
+        if (Number.isFinite(open) && open > 0) st.chg = ((close - open) / open) * 100;
+        if (row.h && Number.isFinite(parseFloat(row.h[1]))) st.high = parseFloat(row.h[1]);
+        if (row.l && Number.isFinite(parseFloat(row.l[1]))) st.low = parseFloat(row.l[1]);
+        if (row.v && Number.isFinite(parseFloat(row.v[1]))) st.vol = parseFloat(row.v[1]) * close;
+        renderTickerRow(sym);
+        updated = true;
+      });
+      if (!updated) return false;
+      if (!isPoll) {
+        activeFeed = { name: 'Kraken', rest: null, ws: null, mode: 'kraken' };
+        updateFeedBadge();
+        startFallbackPoll(() => tryKraken(true), 25000);
+      }
+      saveMarketCache(true);
+      renderStudio();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function startFallbackPoll(fn, intervalMs) {
+    if (fallbackPollTimer) clearInterval(fallbackPollTimer);
+    fallbackPollTimer = setInterval(() => {
+      if (!document.hidden) fn();
+    }, intervalMs);
+  }
+
+  async function initMarketFeed() {
+    SYMBOLS.forEach(renderTickerRow);
     if (!document.querySelector('[data-ticker-price]') && !document.getElementById('demoWidgetCard')) return;
+    for (let i = 0; i < BINANCE_HOSTS.length; i++) {
+      if (await tryBinanceHost(BINANCE_HOSTS[i])) return;
+    }
+    if (await tryCoinGecko(false)) return;
+    await tryKraken(false);
+  }
+
+  function connectBinanceStream(wsBase) {
+    if (!wsBase || (!document.querySelector('[data-ticker-price]') && !document.getElementById('demoWidgetCard'))) return;
     let retries = 0;
 
     function openSocket() {
       let ws;
       try {
         const streams = SYMBOLS.map((s) => s.toLowerCase() + '@miniTicker').join('/');
-        ws = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams}`);
+        ws = new WebSocket(`${wsBase}/stream?streams=${streams}`);
       } catch (_) {
         return;
       }
@@ -533,8 +679,7 @@
     initStudio();
     initCopyButtons();
     document.documentElement.classList.remove('i18n-loading');
-    loadInitialMarket();
-    connectBinanceStream();
+    initMarketFeed();
     registerSW();
 
     requestAnimationFrame(() => {

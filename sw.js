@@ -1,4 +1,4 @@
-const CACHE = "crypto-v5";
+const CACHE = "crypto-v6";
 const PRECACHE = [
   "./",
   "./index.html",
