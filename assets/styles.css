@@ -859,6 +859,7 @@ html[data-theme="light"] .theme-toggle .icon-moon {
 .exchange-bar {
   padding: 24px 0 36px;
   background: transparent;
+  overflow-x: clip;
 }
 
 .exchange-bar-inner {
@@ -880,6 +881,8 @@ html[data-theme="light"] .theme-toggle .icon-moon {
 .exchange-marquee {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow: hidden;
   padding: 6px 0;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);

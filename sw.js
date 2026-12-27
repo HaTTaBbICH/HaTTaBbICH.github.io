@@ -1,4 +1,4 @@
-const CACHE = "crypto-v9";
+const CACHE = "crypto-v10";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -8,9 +8,9 @@ const PRECACHE = [
   "./contact.html",
   "./privacy.html",
   "./manifest.json",
-  "./assets/styles.css",
-  "./assets/app.js",
-  "./assets/i18n.js",
+  "./assets/styles.css?v=10",
+  "./assets/app.js?v=10",
+  "./assets/i18n.js?v=10",
   "./assets/img/app-icon.webp",
   "./assets/img/coins/btc.svg",
   "./assets/img/coins/eth.svg",
@@ -50,15 +50,24 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
+  const url = new URL(req.url);
+  const isDocOrCode =
+    req.mode === "navigate" ||
+    (req.headers.get("accept") || "").includes("text/html") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".js");
+
+  if (isDocOrCode) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
+        .catch(() => caches.match(req).then((r) => r || (req.mode === "navigate" ? caches.match("./index.html") : undefined)))
     );
     return;
   }
