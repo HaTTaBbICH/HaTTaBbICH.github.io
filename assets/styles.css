@@ -2598,3 +2598,114 @@ html[data-theme="light"] .phone-frame {
     0 10px 24px rgba(15, 23, 42, 0.14),
     inset 0 1px 1.5px rgba(255, 255, 255, 0.5);
 }
+
+.error-hero {
+  padding: 72px 0 96px;
+}
+
+.error-card {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 52px 36px;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.error-code {
+  font-family: var(--font-mono);
+  font-size: clamp(4.4rem, 11vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 18px 0 12px;
+}
+
+.error-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.7rem, 3.5vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.error-lead {
+  margin: 0 auto 30px;
+  max-width: 540px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: balance;
+}
+
+.error-quick {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.error-quick-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.error-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+.error-links a {
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.error-links a:hover {
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+html[data-theme="light"] .error-card {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .error-links a {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+html[data-theme="light"] .error-links a:hover {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.32);
+  color: #1d4ed8;
+}
+
+@media (max-width: 640px) {
+  .error-hero {
+    padding: 44px 0 64px;
+  }
+  .error-card {
+    padding: 36px 20px;
+  }
+}

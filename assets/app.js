@@ -419,12 +419,19 @@
   function initStudio() {
     const card = document.getElementById('demoWidgetCard');
     if (!card) return;
+    let studioTracked = false;
+    function markStudio(action) {
+      if (studioTracked) return;
+      studioTracked = true;
+      trackEvent('studio_interact', { action: action });
+    }
 
     document.querySelectorAll('[data-studio-format]').forEach((btn) => {
       btn.addEventListener('click', () => {
         studio.format = btn.getAttribute('data-studio-format');
         document.querySelectorAll('[data-studio-format]').forEach((b) => b.classList.toggle('active', b === btn));
         renderStudio();
+        markStudio('format_' + studio.format);
       });
     });
 
@@ -434,6 +441,7 @@
         document.querySelectorAll('[data-studio-coin]').forEach((b) => b.classList.toggle('active', b === btn));
         renderStudio();
         fetchKlines(studio.symbol);
+        markStudio('coin_' + studio.symbol);
       });
     });
 
@@ -442,6 +450,7 @@
         studio.theme = btn.getAttribute('data-studio-theme');
         document.querySelectorAll('[data-studio-theme]').forEach((b) => b.classList.toggle('active', b === btn));
         renderStudio();
+        markStudio('theme_' + studio.theme);
       });
     });
 
@@ -452,6 +461,7 @@
         studio.opacity = Number(slider.value);
         if (sliderVal) sliderVal.textContent = studio.opacity + '%';
         renderStudio();
+        markStudio('opacity');
       });
     }
 
@@ -665,9 +675,47 @@
     });
   }
 
+  function trackEvent(name, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, params || {});
+      }
+    } catch (_) {}
+  }
+
+  function getPlacement(el) {
+    if (!el || !el.closest) return 'page';
+    if (el.closest('.mobile-drawer')) return 'mobile_menu';
+    if (el.closest('.site-header')) return 'header';
+    if (el.closest('.hero')) return 'hero';
+    if (el.closest('.cta-banner')) return 'cta_banner';
+    if (el.closest('.contact-grid')) return 'contact';
+    if (el.closest('.error-hero')) return '404';
+    if (el.closest('.site-footer')) return 'footer';
+    return 'page';
+  }
+
+  function initAnalyticsEvents() {
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const placement = getPlacement(a);
+      if (href.indexOf('play.google.com/store/apps') !== -1) {
+        trackEvent('play_store_click', { placement: placement, page_path: location.pathname });
+      } else if (href.indexOf('t.me/') !== -1) {
+        trackEvent('social_click', { network: 'telegram', placement: placement });
+      } else if (href.indexOf('x.com/') !== -1) {
+        trackEvent('social_click', { network: 'x', placement: placement });
+      } else if (href.indexOf('youtube.com/watch') !== -1) {
+        trackEvent('demo_video_click', { placement: placement });
+      }
+    });
+  }
+
   function registerSW() {
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
   }
 
@@ -678,6 +726,7 @@
     initShowcaseTabs();
     initStudio();
     initCopyButtons();
+    initAnalyticsEvents();
     document.documentElement.classList.remove('i18n-loading');
     initMarketFeed();
     registerSW();
