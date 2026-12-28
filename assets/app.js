@@ -159,6 +159,187 @@
     } catch (_) {}
   }
 
+  function initRadio() {
+    const actions = document.querySelector('.header-actions');
+    if (!actions || document.getElementById('radioWrap')) return;
+
+    const STATIONS = [
+      { id: 'fip', name: 'FIP Radio', subKey: 'radio-sub-fip', subEn: 'France · Lounge, Electronic, Jazz', url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
+      { id: 'soma', name: 'Groove Salad', subKey: 'radio-sub-soma', subEn: 'SomaFM · Ambient Chill', url: 'https://ice1.somafm.com/groovesalad-128-mp3' },
+      { id: 'rp', name: 'Radio Paradise', subKey: 'radio-sub-rp', subEn: 'Mellow Mix · Ad-Free', url: 'https://stream.radioparadise.com/mellow-128' }
+    ];
+
+    let savedId = 'fip';
+    let savedVol = 0.55;
+    try {
+      const sid = localStorage.getItem('ccwRadioStation');
+      if (STATIONS.some((s) => s.id === sid)) savedId = sid;
+      const v = parseFloat(localStorage.getItem('ccwRadioVol'));
+      if (Number.isFinite(v) && v >= 0 && v <= 1) savedVol = v;
+    } catch (_) {}
+
+    const wrap = document.createElement('div');
+    wrap.className = 'radio-wrap';
+    wrap.id = 'radioWrap';
+    wrap.innerHTML =
+      '<button type="button" class="radio-toggle" id="radioToggleBtn" aria-label="Ambient radio" aria-expanded="false" aria-controls="radioPopover" title="Ad-Free Ambient Radio">' +
+        '<svg class="radio-ico-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>' +
+        '<span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '</button>' +
+      '<div class="radio-popover" id="radioPopover" role="dialog" aria-label="Radio player">' +
+        '<div class="radio-pop-head">' +
+          '<div>' +
+            '<span class="radio-pop-title" data-i18n="radio-title">Ad-Free Radio</span>' +
+            '<span class="radio-status-badge" id="radioStatusBadge" data-i18n="radio-off">Off</span>' +
+          '</div>' +
+          '<button type="button" class="radio-play-btn" id="radioPlayBtn" aria-label="Play or pause">' +
+            '<svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>' +
+            '<svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="radio-list">' +
+          STATIONS.map((s) =>
+            '<button type="button" class="radio-station' + (s.id === savedId ? ' selected' : '') + '" data-station-id="' + s.id + '">' +
+              '<span class="radio-st-dot" aria-hidden="true"></span>' +
+              '<span class="radio-st-copy"><strong>' + s.name + '</strong><small data-i18n="' + s.subKey + '">' + s.subEn + '</small></span>' +
+            '</button>'
+          ).join('') +
+        '</div>' +
+        '<div class="radio-vol-row">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>' +
+          '<input type="range" id="radioVolRange" class="studio-range radio-vol" min="0" max="100" value="' + Math.round(savedVol * 100) + '" aria-label="Radio volume">' +
+          '<span class="radio-vol-val" id="radioVolVal">' + Math.round(savedVol * 100) + '%</span>' +
+        '</div>' +
+      '</div>';
+
+    const themeBtn = actions.querySelector('.theme-toggle');
+    if (themeBtn) {
+      actions.insertBefore(wrap, themeBtn);
+    } else {
+      actions.prepend(wrap);
+    }
+
+    const audio = new Audio();
+    audio.preload = 'none';
+    audio.volume = savedVol;
+
+    const toggleBtn = document.getElementById('radioToggleBtn');
+    const popover = document.getElementById('radioPopover');
+    const playBtn = document.getElementById('radioPlayBtn');
+    const statusBadge = document.getElementById('radioStatusBadge');
+    const volRange = document.getElementById('radioVolRange');
+    const volVal = document.getElementById('radioVolVal');
+    const stationBtns = Array.from(wrap.querySelectorAll('.radio-station'));
+
+    let currentId = savedId;
+    let state = 'off';
+
+    function tr(key, fallback) {
+      const lang = document.documentElement.lang;
+      const d = window.CCW_I18N && window.CCW_I18N[lang];
+      return (d && d[key]) || fallback;
+    }
+
+    function setState(next) {
+      state = next;
+      const isPlaying = next === 'live';
+      const isBusy = next === 'loading';
+      toggleBtn.classList.toggle('is-playing', isPlaying);
+      toggleBtn.classList.toggle('is-loading', isBusy);
+      playBtn.classList.toggle('is-playing', isPlaying || isBusy);
+      statusBadge.classList.toggle('is-live', isPlaying);
+      statusBadge.classList.toggle('is-err', next === 'err');
+
+      const map = {
+        off: ['radio-off', 'Off'],
+        loading: ['radio-loading', 'Connecting…'],
+        live: ['radio-live', 'On Air'],
+        err: ['radio-err', 'Unavailable']
+      };
+      const pair = map[next] || map.off;
+      statusBadge.setAttribute('data-i18n', pair[0]);
+      statusBadge.textContent = tr(pair[0], pair[1]);
+    }
+
+    function playStation(id) {
+      const st = STATIONS.find((s) => s.id === id) || STATIONS[0];
+      currentId = st.id;
+      try { localStorage.setItem('ccwRadioStation', st.id); } catch (_) {}
+      stationBtns.forEach((b) => b.classList.toggle('selected', b.getAttribute('data-station-id') === st.id));
+
+      setState('loading');
+      audio.src = st.url;
+      audio.load();
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (state !== 'off') setState('err');
+        });
+      }
+    }
+
+    function stopAudio() {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      setState('off');
+    }
+
+    audio.addEventListener('playing', () => setState('live'));
+    audio.addEventListener('waiting', () => {
+      if (!audio.paused) setState('loading');
+    });
+    audio.addEventListener('error', () => {
+      if (audio.getAttribute('src')) setState('err');
+    });
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = popover.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (state === 'live' || state === 'loading') {
+        stopAudio();
+      } else {
+        playStation(currentId);
+      }
+    });
+
+    stationBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sid = btn.getAttribute('data-station-id');
+        if (sid === currentId && (state === 'live' || state === 'loading')) {
+          stopAudio();
+        } else {
+          playStation(sid);
+        }
+      });
+    });
+
+    volRange.addEventListener('input', () => {
+      const v = Math.max(0, Math.min(100, Number(volRange.value))) / 100;
+      audio.volume = v;
+      volVal.textContent = Math.round(v * 100) + '%';
+      try { localStorage.setItem('ccwRadioVol', String(v)); } catch (_) {}
+    });
+
+    document.addEventListener('click', (e) => {
+      if (popover.classList.contains('open') && !wrap.contains(e.target)) {
+        popover.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popover.classList.contains('open')) {
+        popover.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   function initSiteTheme() {
     let saved = 'dark';
     try {
@@ -832,6 +1013,7 @@
   }
 
   function boot() {
+    initRadio();
     initSiteTheme();
     initMobileNav();
     initLanguage();
