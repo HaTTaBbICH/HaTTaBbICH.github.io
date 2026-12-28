@@ -658,6 +658,24 @@
     });
   }
 
+  function initHeroCtaSync() {
+    const navCta = document.querySelector('.nav-cta[data-reveal-after-hero]');
+    const heroBtn = document.querySelector('.hero .gp-badge-btn');
+    if (!navCta || !heroBtn) return;
+
+    function update() {
+      const rect = heroBtn.getBoundingClientRect();
+      const heroVisible = rect.bottom > 74;
+      navCta.classList.toggle('is-hidden', heroVisible);
+      navCta.setAttribute('aria-hidden', String(heroVisible));
+      navCta.tabIndex = heroVisible ? -1 : 0;
+    }
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+  }
+
   function initWidgetFilter() {
     const buttons = document.querySelectorAll('[data-widget-filter]');
     const cards = document.querySelectorAll('#widgetCatalogGrid [data-widget-cat]');
@@ -837,6 +855,7 @@
     initLanguage();
     initShowcaseTabs();
     initWidgetFilter();
+    initHeroCtaSync();
     initStudio();
     initCopyButtons();
     initLegalToc();
