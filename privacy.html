@@ -72,10 +72,16 @@
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
         </button>
-        <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="nav-cta">
-          <span class="play-badge-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg></span>
-          <span data-i18n="nav-download">Google Play</span>
-        </a>
+        <div class="nav-play-wrap">
+          <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            <span class="play-badge-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg></span>
+            <span data-i18n="nav-download">Google Play</span>
+          </a>
+          <div class="qr-popover nav-qr-popover" aria-hidden="true">
+            <img src="qr_code.png" alt="QR code to install CryptoCoin Widget on Google Play" width="130" height="130">
+            <span data-i18n="home-qr-caption">Scan to install</span>
+          </div>
+        </div>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
