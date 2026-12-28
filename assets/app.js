@@ -658,6 +658,27 @@
     });
   }
 
+  function initWidgetFilter() {
+    const buttons = document.querySelectorAll('[data-widget-filter]');
+    const cards = document.querySelectorAll('#widgetCatalogGrid [data-widget-cat]');
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-widget-filter') || 'all';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        cards.forEach((card) => {
+          const match = cat === 'all' || card.getAttribute('data-widget-cat') === cat;
+          card.hidden = !match;
+        });
+      });
+    });
+  }
+
   function initCopyButtons() {
     document.querySelectorAll('[data-copy-text]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -815,6 +836,7 @@
     initMobileNav();
     initLanguage();
     initShowcaseTabs();
+    initWidgetFilter();
     initStudio();
     initCopyButtons();
     initLegalToc();
