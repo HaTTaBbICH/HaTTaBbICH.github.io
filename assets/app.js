@@ -713,6 +713,97 @@
     });
   }
 
+  function initLegalToc() {
+    const links = Array.from(document.querySelectorAll('.legal-toc a[href^="#"]'));
+    if (!links.length) return;
+
+    const items = links
+      .map((link) => {
+        const id = (link.getAttribute('href') || '').slice(1);
+        const section = id ? document.getElementById(id) : null;
+        return section ? { id, link, section } : null;
+      })
+      .filter(Boolean);
+
+    if (!items.length) return;
+
+    let currentId = '';
+    let clickLockUntil = 0;
+    let ticking = false;
+
+    function setActive(id) {
+      if (!id || id === currentId) return;
+      currentId = id;
+      items.forEach((item) => {
+        const isActive = item.id === id;
+        item.link.classList.toggle('active', isActive);
+        if (isActive) {
+          item.link.setAttribute('aria-current', 'location');
+        } else {
+          item.link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function computeActive() {
+      ticking = false;
+      if (Date.now() < clickLockUntil) return;
+
+      const docEl = document.scrollingElement || document.documentElement;
+      const atBottom = window.innerHeight + window.scrollY >= docEl.scrollHeight - 24;
+      if (atBottom) {
+        setActive(items[items.length - 1].id);
+        return;
+      }
+
+      const threshold = 135;
+      let matched = items[0].id;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].section.getBoundingClientRect().top <= threshold) {
+          matched = items[i].id;
+        } else {
+          break;
+        }
+      }
+      setActive(matched);
+    }
+
+    function scheduleUpdate() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(computeActive);
+      }
+    }
+
+    items.forEach((item) => {
+      item.link.addEventListener('click', () => {
+        clickLockUntil = Date.now() + 650;
+        setActive(item.id);
+      });
+    });
+
+    window.addEventListener('wheel', () => { clickLockUntil = 0; }, { passive: true });
+    window.addEventListener('touchstart', () => { clickLockUntil = 0; }, { passive: true });
+    window.addEventListener('keydown', () => { clickLockUntil = 0; }, { passive: true });
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('hashchange', () => {
+      const hashId = location.hash ? location.hash.slice(1) : '';
+      if (items.some((it) => it.id === hashId)) {
+        setActive(hashId);
+      } else {
+        scheduleUpdate();
+      }
+    });
+
+    const initHash = location.hash ? location.hash.slice(1) : '';
+    if (items.some((it) => it.id === initHash)) {
+      setActive(initHash);
+    } else {
+      computeActive();
+    }
+  }
+
   function registerSW() {
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -726,6 +817,7 @@
     initShowcaseTabs();
     initStudio();
     initCopyButtons();
+    initLegalToc();
     initAnalyticsEvents();
     document.documentElement.classList.remove('i18n-loading');
     initMarketFeed();

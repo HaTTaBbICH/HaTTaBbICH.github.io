@@ -58,6 +58,13 @@ html {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
   overflow-y: scroll;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 html.i18n-loading body {
@@ -2064,6 +2071,17 @@ html[data-theme="light"] .play-badge-ico svg {
   color: var(--accent-aqua);
 }
 
+.legal-toc a.active {
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--text-primary);
+  box-shadow: inset 2.5px 0 0 var(--accent-aqua);
+}
+
+.legal-toc a.active span {
+  color: var(--accent-aqua);
+  font-weight: 700;
+}
+
 .legal-card {
   max-width: 860px;
   min-width: 0;
@@ -2543,6 +2561,12 @@ html[data-theme="light"] .play-badge-ico svg {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-subtle);
     font-size: 0.8rem;
+  }
+
+  .legal-toc a.active {
+    background: rgba(59, 130, 246, 0.18);
+    border-color: rgba(96, 165, 250, 0.45);
+    box-shadow: none;
   }
 }
 
@@ -3128,6 +3152,16 @@ html[data-theme="light"] .legal-toc a:hover {
   color: #1d4ed8;
 }
 
+html[data-theme="light"] .legal-toc a.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+  box-shadow: inset 2.5px 0 0 #2563eb;
+}
+
+html[data-theme="light"] .legal-toc a.active span {
+  color: #2563eb;
+}
+
 html[data-theme="light"] .legal-num {
   background: #eff6ff;
   border-color: #bfdbfe;
@@ -3190,6 +3224,13 @@ html[data-theme="light"] .legal-contact-box {
   html[data-theme="light"] .legal-toc a {
     background: #f8fafc;
     border-color: #e5e7eb;
+  }
+
+  html[data-theme="light"] .legal-toc a.active {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    box-shadow: none;
   }
 }
 
