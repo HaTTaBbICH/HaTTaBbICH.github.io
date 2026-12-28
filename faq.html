@@ -40,7 +40,7 @@
   <link rel="apple-touch-icon" href="icon-192.png?v=11">
 
   <script>(function(){var d=document.documentElement;d.classList.add('no-transitions');try{var t=localStorage.getItem('siteTheme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}var l=localStorage.getItem('appLang');if(l==='ru'||l==='uk'){d.classList.add('i18n-loading');setTimeout(function(){d.classList.remove('i18n-loading');},300);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=15">
+  <link rel="stylesheet" href="assets/styles.css?v=16">
 
   <script type="application/ld+json">
   {
@@ -200,126 +200,165 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span data-i18n="faq-eyebrow">Knowledge Base</span>
-        </div>
-        <h1 data-i18n="faq-h1">Frequently Asked <span class="grad-text">Questions</span></h1>
-        <p data-i18n="faq-lead">Clear answers on battery usage, API key encryption, supported exchanges, background updates, and VIP plans.</p>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>
-              <h2 class="faq-q" data-i18n="q1">Does the widget drain battery?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a1">In standard mode, battery impact is minimal. The app uses Android WorkManager with lightweight network requests and supports Quiet Hours to completely pause updates overnight. Higher battery usage occurs only if you manually turn on Aggressive Mode (updating every few seconds via a foreground service), which the app clearly warns about.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q2">Which cryptocurrency exchanges are supported?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a2">8 major spot exchanges are supported: <strong>Binance, Bybit, OKX, KuCoin, MEXC, Gate.io, Kraken, and Coinbase</strong>. You can run multiple widgets from different exchanges side by side on the same screen.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q3">Do I need an account or API keys to use the widget?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a3">No. Tracking live prices, charts, order book depth, live trades, price alerts, and a manual portfolio requires zero registration or API keys. API keys are completely optional and only used if you want automatic portfolio balance sync with Binance, Bybit, or MEXC.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q4">Is connecting exchange API keys for portfolio sync safe?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a4">Yes, when you follow one simple rule: create your API key <strong>strictly with Read-Only permissions</strong> (disable trading and withdrawals). Keys are locally encrypted on your device using <strong>AES-256 (Android Keystore / Tink)</strong> and are never transmitted to third-party servers.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q5">Why did my widget stop updating or freeze?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a5">Almost always, this is caused by aggressive Android OEM power management (especially on Xiaomi, Samsung, and Huawei). Inside the app, open Help → Battery Optimization &amp; System Settings, set battery usage to Unrestricted, and allow Autostart. See our full checklist on the <a href="setup.html" style="color:var(--accent-aqua);text-decoration:underline;">Setup Guide</a> page.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q6">How do I change the coin, exchange, or style of an existing widget?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a6">Tap the small gear icon in the corner of your widget (or pick the widget from Settings inside the app). The live-preview editor lets you adjust the pair, exchange, colors, opacity, background photo, and refresh interval anytime.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q7">What is the difference between the Free version and VIP?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a7">Most functionality — 8 exchanges, 10 widget styles, Float Window, Live Wallpaper, candlestick charts with indicators, order book depth, converter, and manual portfolio — is free (ad-supported). Optional VIP removes all ads and unlocks extras including the Line Pro widget, automatic Read-Only API balance sync, and extended news source limits. Half-Year and Yearly plans include 3-day and 7-day free trials.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q8">What are Quiet Hours and Aggressive Mode?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a8"><strong>Quiet Hours</strong> lets you define an overnight window (for example 23:00–07:00) where no background network requests happen. <strong>Aggressive Mode</strong> enables second-level price refreshes via a Foreground Service for active trading (on Android 12+, system rules require restarting it after a device reboot).</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q9">How do I hide my portfolio balance from people nearby?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a9"><strong>Privacy Mode</strong> is built into both the app and portfolio widgets — tap once to mask balances and asset quantities across your screens in public places.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q10">What Android versions and languages are supported?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a10">CryptoCoin Widget runs on Android 7.0+ (API 24+) smartphones and tablets with Light and Dark themes. The UI is localized into 20 languages including English, Russian, Ukrainian, German, Spanish, French, Italian, Polish, Turkish, Chinese, Japanese, Korean, and Arabic.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <h2 class="faq-q" data-i18n="q11">Why does the Privacy Policy mention YouTube API Services?</h2>
-              <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </summary>
-            <div class="faq-body" data-i18n="a11">The in-app News tab lets you follow custom RSS crypto news feeds alongside public crypto YouTube channels using an inline video player. The app only accesses public YouTube video metadata, collects no private YouTube user data, and complies strictly with YouTube API Services policies.</div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="next-step-bar narrow">
-          <div>
-            <h2 data-i18n="ns-faq-title">Didn't find your answer?</h2>
-            <p data-i18n="ns-faq-sub">Ask the community in Telegram or email the developer directly.</p>
+  <main id="main" class="doc-page">
+    <div class="container">
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="FAQ topics">
+          <div class="doc-toc">
+            <p class="doc-toc-title" data-i18n="doc-on-page">On this page</p>
+            <nav>
+              <a href="#faq-battery"><span>01</span> <em style="font-style:normal;" data-i18n="qtoc-1">Battery &amp; Updates</em></a>
+              <a href="#faq-security"><span>02</span> <em style="font-style:normal;" data-i18n="qtoc-2">Exchanges &amp; API Security</em></a>
+              <a href="#faq-plans"><span>03</span> <em style="font-style:normal;" data-i18n="qtoc-3">Widgets &amp; Free vs VIP</em></a>
+              <a href="#faq-compat"><span>04</span> <em style="font-style:normal;" data-i18n="qtoc-4">Compatibility &amp; Privacy</em></a>
+            </nav>
           </div>
-          <div class="btn-group">
-            <a href="contact.html" class="btn btn-primary" data-i18n="nav-contact">Contact</a>
-            <a href="https://t.me/cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="footer-link-tg">Telegram Community</a>
+          <div class="doc-side-box">
+            <p data-i18n="doc-quick-nav">Related</p>
+            <div class="doc-side-links">
+              <a href="setup.html"><span data-i18n="nav-setup">How to Setup</span><span>→</span></a>
+              <a href="contact.html"><span data-i18n="nav-contact">Contact</span><span>→</span></a>
+              <a href="privacy.html"><span data-i18n="footer-link-privacy">Privacy Policy</span><span>→</span></a>
+            </div>
           </div>
-        </div>
+        </aside>
+
+        <article class="doc-card">
+          <header class="doc-header">
+            <div class="dash-kicker">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="faq-eyebrow">Knowledge Base</span>
+            </div>
+            <h1 data-i18n="faq-h1">Frequently Asked <span class="grad-text">Questions</span></h1>
+            <p class="doc-lead" data-i18n="faq-lead">Clear answers on battery usage, API key encryption, supported exchanges, background updates, and VIP plans.</p>
+            <div class="doc-meta">
+              <span class="legal-meta-pill" data-i18n="qmeta-1"><strong>11</strong> Answers</span>
+              <span class="legal-meta-pill" data-i18n="qmeta-2"><strong>AES-256</strong> Security</span>
+              <span class="legal-meta-pill" data-i18n="qmeta-3"><strong>Free</strong> &amp; VIP</span>
+            </div>
+          </header>
+
+          <section id="faq-battery" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">01</span><span data-i18n="qtoc-1">Battery &amp; Updates</span></h2>
+            <div class="doc-faq-list" style="margin-top:14px;">
+              <details class="faq-item" open>
+                <summary>
+                  <h3 class="faq-q" data-i18n="q1">Does the widget drain battery?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a1">In standard mode, battery impact is minimal. The app uses Android WorkManager with lightweight network requests and supports Quiet Hours to completely pause updates overnight. Higher battery usage occurs only if you manually turn on Aggressive Mode (updating every few seconds via a foreground service), which the app clearly warns about.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q5">Why did my widget stop updating or freeze?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a5">Almost always, this is caused by aggressive Android OEM power management (especially on Xiaomi, Samsung, and Huawei). Inside the app, open Help → Battery Optimization &amp; System Settings, set battery usage to Unrestricted, and allow Autostart. See our full checklist on the <a href="setup.html" style="color:var(--accent-aqua);text-decoration:underline;">Setup Guide</a> page.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q8">What are Quiet Hours and Aggressive Mode?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a8"><strong>Quiet Hours</strong> lets you define an overnight window (for example 23:00–07:00) where no background network requests happen. <strong>Aggressive Mode</strong> enables second-level price refreshes via a Foreground Service for active trading (on Android 12+, system rules require restarting it after a device reboot).</div>
+              </details>
+            </div>
+          </section>
+
+          <section id="faq-security" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">02</span><span data-i18n="qtoc-2">Exchanges &amp; API Security</span></h2>
+            <div class="doc-faq-list" style="margin-top:14px;">
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q2">Which cryptocurrency exchanges are supported?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a2">8 major spot exchanges are supported: <strong>Binance, Bybit, OKX, KuCoin, MEXC, Gate.io, Kraken, and Coinbase</strong>. You can run multiple widgets from different exchanges side by side on the same screen.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q3">Do I need an account or API keys to use the widget?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a3">No. Tracking live prices, charts, order book depth, live trades, price alerts, and a manual portfolio requires zero registration or API keys. API keys are completely optional and only used if you want automatic portfolio balance sync with Binance, Bybit, or MEXC.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q4">Is connecting exchange API keys for portfolio sync safe?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a4">Yes, when you follow one simple rule: create your API key <strong>strictly with Read-Only permissions</strong> (disable trading and withdrawals). Keys are locally encrypted on your device using <strong>AES-256 (Android Keystore / Tink)</strong> and are never transmitted to third-party servers.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q9">How do I hide my portfolio balance from people nearby?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a9"><strong>Privacy Mode</strong> is built into both the app and portfolio widgets — tap once to mask balances and asset quantities across your screens in public places.</div>
+              </details>
+            </div>
+          </section>
+
+          <section id="faq-plans" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">03</span><span data-i18n="qtoc-3">Widgets &amp; Free vs VIP</span></h2>
+            <div class="doc-faq-list" style="margin-top:14px;">
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q6">How do I change the coin, exchange, or style of an existing widget?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a6">Tap the small gear icon in the corner of your widget (or pick the widget from Settings inside the app). The live-preview editor lets you adjust the pair, exchange, colors, opacity, background photo, and refresh interval anytime.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q7">What is the difference between the Free version and VIP?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a7">Most functionality — 8 exchanges, 10 widget styles, Float Window, Live Wallpaper, candlestick charts with indicators, order book depth, converter, and manual portfolio — is free (ad-supported). Optional VIP removes all ads and unlocks extras including the Line Pro widget, automatic Read-Only API balance sync, and extended news source limits. Half-Year and Yearly plans include 3-day and 7-day free trials.</div>
+              </details>
+            </div>
+          </section>
+
+          <section id="faq-compat" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">04</span><span data-i18n="qtoc-4">Compatibility &amp; Privacy</span></h2>
+            <div class="doc-faq-list" style="margin-top:14px;">
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q10">What Android versions and languages are supported?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a10">CryptoCoin Widget runs on Android 7.0+ (API 24+) smartphones and tablets with Light and Dark themes. The UI is localized into 20 languages including English, Russian, Ukrainian, German, Spanish, French, Italian, Polish, Turkish, Chinese, Japanese, Korean, and Arabic.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <h3 class="faq-q" data-i18n="q11">Why does the Privacy Policy mention YouTube API Services?</h3>
+                  <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="a11">The in-app News tab lets you follow custom RSS crypto news feeds alongside public crypto YouTube channels using an inline video player. The app only accesses public YouTube video metadata, collects no private YouTube user data, and complies strictly with YouTube API Services policies.</div>
+              </details>
+            </div>
+          </section>
+
+          <nav class="doc-footer-nav" aria-label="Next page">
+            <a href="setup.html" class="doc-footer-link">
+              <span data-i18n="doc-prev">Previous</span>
+              <strong>← <em style="font-style:normal;" data-i18n="nav-setup">How to Setup</em></strong>
+            </a>
+            <a href="contact.html" class="doc-footer-link next">
+              <span data-i18n="doc-next">Next</span>
+              <strong><em style="font-style:normal;" data-i18n="nav-contact">Contact</em> →</strong>
+            </a>
+          </nav>
+        </article>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -366,7 +405,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=11"></script>
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/i18n.js?v=12"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>

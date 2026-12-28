@@ -1,4 +1,4 @@
-const CACHE = "crypto-v15";
+const CACHE = "crypto-v16";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -8,9 +8,9 @@ const PRECACHE = [
   "./contact.html",
   "./privacy.html",
   "./manifest.json",
-  "./assets/styles.css?v=15",
-  "./assets/app.js?v=13",
-  "./assets/i18n.js?v=11",
+  "./assets/styles.css?v=16",
+  "./assets/app.js?v=14",
+  "./assets/i18n.js?v=12",
   "./assets/img/app-icon.webp?v=11",
   "./assets/img/coins/btc.svg",
   "./assets/img/coins/eth.svg",

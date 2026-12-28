@@ -40,7 +40,7 @@
   <link rel="apple-touch-icon" href="icon-192.png?v=11">
 
   <script>(function(){var d=document.documentElement;d.classList.add('no-transitions');try{var t=localStorage.getItem('siteTheme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}var l=localStorage.getItem('appLang');if(l==='ru'||l==='uk'){d.classList.add('i18n-loading');setTimeout(function(){d.classList.remove('i18n-loading');},300);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=15">
+  <link rel="stylesheet" href="assets/styles.css?v=16">
 
   <script type="application/ld+json">
   {
@@ -145,143 +145,155 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span data-i18n="setup-eyebrow">Step-by-Step Guide</span>
-        </div>
-        <h1 data-i18n="setup-h1">How to Add &amp; Configure <span class="grad-text">CryptoCoin Widget</span></h1>
-        <p data-i18n="setup-lead">Everything you need to add live widgets, activate Float Window or Live Wallpapers, and keep background updates running reliably on Android.</p>
-        <nav class="jump-pills" aria-label="Guide sections">
-          <a href="#add-widget" data-i18n="setup-jump-1">1. Add Widget</a>
-          <a href="#background-fix" data-i18n="setup-jump-2">2. Fix Background Updates</a>
-          <a href="#extra-modes" data-i18n="setup-jump-3">3. Float Window &amp; Wallpaper</a>
-        </nav>
-      </div>
-    </section>
-
-    <section class="section-sm anchor-section" id="add-widget">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="setup-sec1-title">Adding a Widget to Your Home Screen</h2>
-          <p class="section-subtitle" data-i18n="setup-sec1-sub">Two easy ways — directly from the in-app widget picker or through Android's standard widget drawer.</p>
-        </div>
-
-        <div class="step-list">
-          <article class="step-card">
-            <div class="step-num">1</div>
-            <h3 data-i18n="st-1-h">Install the App</h3>
-            <p data-i18n="st-1-p">Download CryptoCoin Widget from Google Play and launch it once so exchange lists and trading pairs initialize cleanly.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-num">2</div>
-            <h3 data-i18n="st-2-h">Pick a Widget (2 Ways)</h3>
-            <p data-i18n="st-2-p">Option A: tap the "+" button inside the app and pick your preferred widget style. Option B: long-press empty space on your home screen → Widgets → CryptoCoin Widget and drag it onto your screen.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-num">3</div>
-            <h3 data-i18n="st-3-h">Choose Exchange &amp; Pair</h3>
-            <p data-i18n="st-3-p">The live-preview editor opens automatically. Select any of the 8 supported exchanges (Binance, Bybit, OKX, etc.) and enter a pair like BTC/USDT.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-num">4</div>
-            <h3 data-i18n="st-4-h">Customize the Look</h3>
-            <p data-i18n="st-4-p">Tune opacity, background color or gallery photo, corner radius, border stroke, neon glow, price formatting, and light/dark theme.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-num">5</div>
-            <h3 data-i18n="st-5-h">Set Refresh Schedule</h3>
-            <p data-i18n="st-5-p">Pick a standard interval (15 minutes to 5 hours for minimal battery drain) or second-level Aggressive Mode. Optionally configure overnight Quiet Hours.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-num">6</div>
-            <h3 data-i18n="st-6-h">Save &amp; Edit Anytime</h3>
-            <p data-i18n="st-6-p">Tap Save to start live updates. You can reconfigure any widget later by tapping the small settings gear icon in its corner.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section anchor-section" id="background-fix">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--accent-gold);" aria-hidden="true"></span><span data-i18n="setup-sec2-eyebrow">24/7 Stability</span></div>
-          <h2 class="section-title" data-i18n="setup-sec2-title">If Your Widget Stops Updating in the Background</h2>
-          <p class="section-subtitle" data-i18n="setup-sec2-sub">Android OEMs (Xiaomi, Samsung, Huawei, Oppo) aggressively pause background apps to save power. Inside the app, open Help → Optimization for direct shortcuts to these settings.</p>
-        </div>
-
-        <div class="grid-2">
-          <article class="card">
-            <h3 data-i18n="oem-1-h">Xiaomi / Redmi / POCO (MIUI &amp; HyperOS)</h3>
-            <p data-i18n="oem-1-p">Open App Info → enable <strong>Autostart</strong> → under Battery Saver choose <strong>No restrictions</strong>. If one-tap widget pinning is blocked by an older MIUI launcher, add the widget manually by long-pressing the home screen.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="oem-2-h">Samsung (One UI)</h3>
-            <p data-i18n="oem-2-p">Go to Settings → Apps → CryptoCoin Widget → Battery → select <strong>Unrestricted</strong>. Also make sure the app is not added to Sleeping or Deep Sleeping apps.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="oem-3-h">Google Pixel / Stock Android / Motorola</h3>
-            <p data-i18n="oem-3-p">Open Settings → Apps → CryptoCoin Widget → App battery usage → choose <strong>Unrestricted</strong>. On Android 13+, grant notification permission if you use price alerts or Aggressive Mode.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="oem-4-h">Huawei / Honor / OnePlus / Realme</h3>
-            <p data-i18n="oem-4-p">Disable automatic launch management for CryptoCoin Widget and allow <strong>Auto-launch</strong>, <strong>Secondary launch</strong>, and <strong>Run in background</strong>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-sm anchor-section" id="extra-modes">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--accent-sky);" aria-hidden="true"></span><span data-i18n="setup-sec3-eyebrow">Extra Live Modes</span></div>
-          <h2 class="section-title" data-i18n="setup-sec3-title">Float Window &amp; Live Wallpaper Setup</h2>
-        </div>
-
-        <div class="grid-2">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="10" width="7" height="6" rx="1"/></svg>
-            </div>
-            <h3 data-i18n="extra-1-h">Float Window (Always-on-Top)</h3>
-            <p data-i18n="extra-1-p">Tap "+" in the app → Float Window. Approve Android's "Display over other apps" permission. You can then drag the live price overlay anywhere on screen, adjust its scale, or hide/show it from the notification.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon mint" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 13l2-2 2 2 3-4"/><circle cx="12" cy="18" r="0.8" fill="currentColor"/></svg>
-            </div>
-            <h3 data-i18n="extra-2-h">Crypto Live Wallpaper</h3>
-            <p data-i18n="extra-2-p">Tap "+" in the app → Live Wallpaper. Choose a coin, toggle the 24h sparkline, select a gradient preset or gallery photo, drag the price block to your desired screen position, and tap Install.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="next-step-bar">
-          <div>
-            <h2 data-i18n="ns-setup-title">Still have questions?</h2>
-            <p data-i18n="ns-setup-sub">Check quick answers on battery usage, Read-Only API keys, and VIP plans, or contact support directly.</p>
+  <main id="main" class="doc-page">
+    <div class="container">
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="Guide navigation">
+          <div class="doc-toc">
+            <p class="doc-toc-title" data-i18n="doc-on-page">On this page</p>
+            <nav>
+              <a href="#add-widget"><span>01</span> <em style="font-style:normal;" data-i18n="stoc-1">Add a Home Widget</em></a>
+              <a href="#background-fix"><span>02</span> <em style="font-style:normal;" data-i18n="stoc-2">Background Stability</em></a>
+              <a href="#oem-xiaomi"><span>03</span> <em style="font-style:normal;">Xiaomi (MIUI / HyperOS)</em></a>
+              <a href="#oem-samsung"><span>04</span> <em style="font-style:normal;">Samsung (One UI)</em></a>
+              <a href="#oem-pixel"><span>05</span> <em style="font-style:normal;">Pixel &amp; Stock Android</em></a>
+              <a href="#oem-huawei"><span>06</span> <em style="font-style:normal;">Huawei / OnePlus</em></a>
+              <a href="#extra-modes"><span>07</span> <em style="font-style:normal;" data-i18n="stoc-7">Overlay &amp; Wallpaper</em></a>
+            </nav>
           </div>
-          <div class="btn-group">
-            <a href="faq.html" class="btn btn-primary" data-i18n="nav-faq">FAQ</a>
-            <a href="contact.html" class="btn btn-secondary" data-i18n="nav-contact">Contact</a>
+          <div class="doc-side-box">
+            <p data-i18n="doc-quick-nav">Related</p>
+            <div class="doc-side-links">
+              <a href="features.html"><span data-i18n="nav-features">Features</span><span>→</span></a>
+              <a href="faq.html"><span data-i18n="nav-faq">FAQ</span><span>→</span></a>
+              <a href="contact.html"><span data-i18n="nav-contact">Contact</span><span>→</span></a>
+            </div>
           </div>
-        </div>
+        </aside>
+
+        <article class="doc-card">
+          <header class="doc-header">
+            <div class="dash-kicker">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="setup-eyebrow">Step-by-Step Guide</span>
+            </div>
+            <h1 data-i18n="setup-h1">How to Add &amp; Configure <span class="grad-text">CryptoCoin Widget</span></h1>
+            <p class="doc-lead" data-i18n="setup-lead">Everything you need to add live widgets, activate Float Window or Live Wallpapers, and keep background updates running reliably on Android.</p>
+            <div class="doc-meta">
+              <span class="legal-meta-pill" data-i18n="smeta-1">Setup time: <strong>~1 min</strong></span>
+              <span class="legal-meta-pill">Android <strong>7.0+</strong></span>
+              <span class="legal-meta-pill" data-i18n="smeta-3">In-app shortcut: <strong>Help → Optimization</strong></span>
+            </div>
+          </header>
+
+          <section id="add-widget" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">01</span><span data-i18n="setup-sec1-title">Adding a Widget to Your Home Screen</span></h2>
+            <p class="doc-sec-desc" data-i18n="setup-sec1-sub">Two easy ways — directly from the in-app widget picker or through Android's standard widget drawer.</p>
+
+            <div class="doc-grid-2">
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">1</div>
+                <h3 data-i18n="st-1-h">Install the App</h3>
+                <p data-i18n="st-1-p">Download CryptoCoin Widget from Google Play and launch it once so exchange lists and trading pairs initialize cleanly.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">2</div>
+                <h3 data-i18n="st-2-h">Pick a Widget (2 Ways)</h3>
+                <p data-i18n="st-2-p">Option A: tap the "+" button inside the app and pick your preferred widget style. Option B: long-press empty space on your home screen → Widgets → CryptoCoin Widget and drag it onto your screen.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">3</div>
+                <h3 data-i18n="st-3-h">Choose Exchange &amp; Pair</h3>
+                <p data-i18n="st-3-p">The live-preview editor opens automatically. Select any of the 8 supported exchanges (Binance, Bybit, OKX, etc.) and enter a pair like BTC/USDT.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">4</div>
+                <h3 data-i18n="st-4-h">Customize the Look</h3>
+                <p data-i18n="st-4-p">Tune opacity, background color or gallery photo, corner radius, border stroke, neon glow, price formatting, and light/dark theme.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">5</div>
+                <h3 data-i18n="st-5-h">Set Refresh Schedule</h3>
+                <p data-i18n="st-5-p">Pick a standard interval (15 minutes to 5 hours for minimal battery drain) or second-level Aggressive Mode. Optionally configure overnight Quiet Hours.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">6</div>
+                <h3 data-i18n="st-6-h">Save &amp; Edit Anytime</h3>
+                <p data-i18n="st-6-p">Tap Save to start live updates. You can reconfigure any widget later by tapping the small settings gear icon in its corner.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="background-fix" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">02</span><span data-i18n="setup-sec2-title">If Your Widget Stops Updating in the Background</span></h2>
+            <div class="legal-highlight warn" style="margin-bottom:20px;">
+              <p style="margin:0;color:var(--text-secondary);font-size:0.93rem;line-height:1.62;" data-i18n="setup-sec2-sub">Android OEMs (Xiaomi, Samsung, Huawei, Oppo) aggressively pause background apps to save power. Inside the app, open Help → Optimization for direct shortcuts to these settings.</p>
+            </div>
+
+            <div class="doc-grid-2">
+              <article class="doc-subcard doc-oem-item" id="oem-xiaomi">
+                <h3 data-i18n="oem-1-h">Xiaomi / Redmi / POCO (MIUI &amp; HyperOS)</h3>
+                <p data-i18n="oem-1-p">Open App Info → enable <strong>Autostart</strong> → under Battery Saver choose <strong>No restrictions</strong>. If one-tap widget pinning is blocked by an older MIUI launcher, add the widget manually by long-pressing the home screen.</p>
+              </article>
+
+              <article class="doc-subcard doc-oem-item" id="oem-samsung">
+                <h3 data-i18n="oem-2-h">Samsung (One UI)</h3>
+                <p data-i18n="oem-2-p">Go to Settings → Apps → CryptoCoin Widget → Battery → select <strong>Unrestricted</strong>. Also make sure the app is not added to Sleeping or Deep Sleeping apps.</p>
+              </article>
+
+              <article class="doc-subcard doc-oem-item" id="oem-pixel">
+                <h3 data-i18n="oem-3-h">Google Pixel / Stock Android / Motorola</h3>
+                <p data-i18n="oem-3-p">Open Settings → Apps → CryptoCoin Widget → App battery usage → choose <strong>Unrestricted</strong>. On Android 13+, grant notification permission if you use price alerts or Aggressive Mode.</p>
+              </article>
+
+              <article class="doc-subcard doc-oem-item" id="oem-huawei">
+                <h3 data-i18n="oem-4-h">Huawei / Honor / OnePlus / Realme</h3>
+                <p data-i18n="oem-4-p">Disable automatic launch management for CryptoCoin Widget and allow <strong>Auto-launch</strong>, <strong>Secondary launch</strong>, and <strong>Run in background</strong>.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="extra-modes" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">07</span><span data-i18n="setup-sec3-title">Float Window &amp; Live Wallpaper Setup</span></h2>
+            <p class="doc-sec-desc" data-i18n="sextra-desc">Two additional always-on live modes accessible from the "+" button inside the app.</p>
+
+            <div class="doc-grid-2">
+              <article class="doc-subcard">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="10" width="7" height="6" rx="1"/></svg>
+                </div>
+                <h3 data-i18n="extra-1-h">Float Window (Always-on-Top)</h3>
+                <p data-i18n="extra-1-p">Tap "+" in the app → Float Window. Approve Android's "Display over other apps" permission. You can then drag the live price overlay anywhere on screen, adjust its scale, or hide/show it from the notification.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 13l2-2 2 2 3-4"/><circle cx="12" cy="18" r="0.8" fill="currentColor"/></svg>
+                </div>
+                <h3 data-i18n="extra-2-h">Crypto Live Wallpaper</h3>
+                <p data-i18n="extra-2-p">Tap "+" in the app → Live Wallpaper. Choose a coin, toggle the 24h sparkline, select a gradient preset or gallery photo, drag the price block to your desired screen position, and tap Install.</p>
+              </article>
+            </div>
+          </section>
+
+          <nav class="doc-footer-nav" aria-label="Next page">
+            <a href="features.html" class="doc-footer-link">
+              <span data-i18n="doc-prev">Previous</span>
+              <strong>← <em style="font-style:normal;" data-i18n="nav-features">Features</em></strong>
+            </a>
+            <a href="faq.html" class="doc-footer-link next">
+              <span data-i18n="doc-next">Next</span>
+              <strong><em style="font-style:normal;" data-i18n="nav-faq">FAQ</em> →</strong>
+            </a>
+          </nav>
+        </article>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -328,7 +340,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=11"></script>
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/i18n.js?v=12"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>

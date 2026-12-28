@@ -40,7 +40,7 @@
   <link rel="apple-touch-icon" href="icon-192.png?v=11">
 
   <script>(function(){var d=document.documentElement;d.classList.add('no-transitions');try{var t=localStorage.getItem('siteTheme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}var l=localStorage.getItem('appLang');if(l==='ru'||l==='uk'){d.classList.add('i18n-loading');setTimeout(function(){d.classList.remove('i18n-loading');},300);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=15">
+  <link rel="stylesheet" href="assets/styles.css?v=16">
 
   <script type="application/ld+json">
   {
@@ -103,299 +103,352 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span data-i18n="feat-eyebrow">Complete Feature Breakdown</span>
-        </div>
-        <h1 data-i18n="feat-h1">Everything to Track Crypto <span class="grad-text nowrap">on Android</span></h1>
-        <p data-i18n="feat-lead">11 customizable home screen widgets, an always-on-top floating window, live wallpapers, 8 spot exchanges, technical charting, order book depth, and an encrypted portfolio tracker.</p>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="feat-sec1-eyebrow">13 Live Formats</span></div>
-          <h2 class="section-title" data-i18n="feat-sec1-title">Home Screen Widgets &amp; Live Surfaces</h2>
-          <p class="section-subtitle" data-i18n="feat-sec1-sub">Every widget instance is configured independently with its own trading pair, exchange, colors, opacity, background, and refresh rate.</p>
-        </div>
-
-        <div class="filter-bar" role="group" aria-label="Filter widget formats">
-          <button type="button" class="filter-btn active" data-widget-filter="all" aria-pressed="true" data-i18n="wf-all">All (13)</button>
-          <button type="button" class="filter-btn" data-widget-filter="price" aria-pressed="false" data-i18n="wf-price">Price &amp; Charts (5)</button>
-          <button type="button" class="filter-btn" data-widget-filter="market" aria-pressed="false" data-i18n="wf-market">Lists &amp; Market (3)</button>
-          <button type="button" class="filter-btn" data-widget-filter="portfolio" aria-pressed="false" data-i18n="wf-portfolio">Portfolio (3)</button>
-          <button type="button" class="filter-btn" data-widget-filter="live" aria-pressed="false" data-i18n="wf-live">Overlay &amp; Wallpaper (2)</button>
-        </div>
-
-        <div class="grid-3" id="widgetCatalogGrid">
-          <article class="card widget-card" data-widget-cat="price">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">2 × 1</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/compact.webp" alt="Compact 2x1 Android crypto price widget preview" width="396" height="278" loading="lazy">
-            </div>
-            <h3 data-i18n="w-compact-h">Compact</h3>
-            <p data-i18n="w-compact-p">Minimalist price card with coin icon and update timestamp — fits neatly in any free corner of your home screen.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="price">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">5 × 1</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/long24h.webp" alt="Long 24H 5x1 Bitcoin price widget preview with 24h high and low" width="480" height="122" loading="lazy">
-            </div>
-            <h3 data-i18n="w-long-h">Long 24H</h3>
-            <p data-i18n="w-long-p">Wide status strip showing live price, 24h High &amp; Low range, selected exchange badge, and exact refresh time.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="price">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">4 × 1</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/glass.webp" alt="Glass 4x1 frosted glassmorphism crypto widget preview with sparkline" width="480" height="128" loading="lazy">
-            </div>
-            <h3 data-i18n="w-glass-h">Glass</h3>
-            <p data-i18n="w-glass-p">Sleek frosted Glassmorphism card featuring a smooth 24-hour sparkline curve and adaptive text contrast in light or dark mode.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="price">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">5 × 2</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/bigchart.webp" alt="Chart Big 5x2 candlestick chart Android home screen widget preview" width="480" height="286" loading="lazy">
-            </div>
-            <h3 data-i18n="w-bigchart-h">Chart Big</h3>
-            <p data-i18n="w-bigchart-p">Full candlestick or line chart right on your desktop with optional SMA moving average, H/L markers, and selectable timeframe.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="market">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">4 × 1</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/multicoin.webp" alt="Multi-Coin 4x1 multiple cryptocurrency watchlist widget preview" width="480" height="123" loading="lazy">
-            </div>
-            <h3 data-i18n="w-multi-h">Multi-Coin</h3>
-            <p data-i18n="w-multi-p">Monitor multiple crypto pairs in a compact live watchlist or track freshly listed tokens directly on your home screen.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="market">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">5 × 2</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/multipro.webp" alt="Multi-Coin Pro 5x2 widget with 24h sparklines for BTC, ETH, XRP" width="480" height="289" loading="lazy">
-            </div>
-            <h3 data-i18n="w-multipro-h">Multi-Coin Pro (24h)</h3>
-            <p data-i18n="w-multipro-p">Expanded multi-asset board with 24-hour trend sparklines, color-coded momentum, and optional top header bar.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="price">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">5 × 2</span>
-              <span class="badge-vip">VIP</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/linepro.webp" alt="Line Pro 5x2 VIP 24h trend chart widget preview" width="480" height="288" loading="lazy">
-            </div>
-            <h3 data-i18n="w-linepro-h">Line Pro</h3>
-            <p data-i18n="w-linepro-p">Advanced 24-hour trend line watchlist widget with interactive tap-to-switch chart inspection and tailored visual styling.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="market">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">5 × 2</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/topvol.webp" alt="Top by Volume 5x2 crypto volume leaderboard widget preview" width="480" height="294" loading="lazy">
-            </div>
-            <h3 data-i18n="w-topvol-h">Top by Volume</h3>
-            <p data-i18n="w-topvol-p">Live leaderboard of the most actively traded coins on your chosen exchange with price, 24h volume, and % move.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="portfolio">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">4 × 1</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/wallet.webp" alt="Wallet 4x1 crypto balance and holdings widget preview" width="480" height="124" loading="lazy">
-            </div>
-            <h3 data-i18n="w-wallet-h">Wallet</h3>
-            <p data-i18n="w-wallet-p">Quick overview of total portfolio value and key holdings with one-tap Privacy Mode to mask amounts instantly.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="portfolio">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">5 × 2</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/portpro.webp" alt="Portfolio Pro 5x2 crypto allocation donut ring widget preview" width="480" height="144" loading="lazy">
-            </div>
-            <h3 data-i18n="w-portpro-h">Portfolio Pro</h3>
-            <p data-i18n="w-portpro-p">Rich portfolio widget displaying allocation donut ring, portfolio split, best/worst performers, and one-tap refresh.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="portfolio">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">4 × 2</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/pulse.webp" alt="Portfolio Pulse 4x2 balance, PnL curve, and allocation widget preview" width="480" height="294" loading="lazy">
-            </div>
-            <h3 data-i18n="w-pulse-h">Portfolio Pulse</h3>
-            <p data-i18n="w-pulse-p">Total balance, interactive 24h / ALL PnL performance curve, and allocation ring combined in one clean panel.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="live">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">OVERLAY</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/overlay.webp" alt="Float Window always-on-top crypto price overlay preview" width="433" height="267" loading="lazy">
-            </div>
-            <h3 data-i18n="w-overlay-h">Float Window (Overlay)</h3>
-            <p data-i18n="w-overlay-p">Draggable always-on-top floating price pill visible over any app (browser, chats, games) with customizable scale and statusbar mode.</p>
-          </article>
-
-          <article class="card widget-card" data-widget-cat="live">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="badge-size">WALLPAPER</span>
-              <span class="badge-free">FREE</span>
-            </div>
-            <div class="widget-preview-box">
-              <img src="assets/img/widgets/wallpaper.webp" alt="Crypto Live Wallpaper Android screen preview with live BTC price" width="480" height="194" loading="lazy">
-            </div>
-            <h3 data-i18n="w-wallpaper-h">Crypto Live Wallpaper</h3>
-            <p data-i18n="w-wallpaper-p">Live wallpaper displaying real-time prices and a 24h sparkline over preset gradients or your own photo, with drag-to-position layout.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--accent-sky);" aria-hidden="true"></span><span data-i18n="feat-sec2-eyebrow">Inside the App</span></div>
-          <h2 class="section-title" data-i18n="feat-sec2-title">Pro Sections for Analysis &amp; Control</h2>
-          <p class="section-subtitle" data-i18n="feat-sec2-sub">Tap any widget to open a full-featured native crypto workspace with live streaming feeds.</p>
-        </div>
-
-        <div class="grid-2">
-          <article class="card">
-            <div class="card-icon mint" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-5 4 3 5-7"/></svg>
-            </div>
-            <h3 data-i18n="feat-app1-h">Market Dashboard &amp; Sentiment</h3>
-            <p data-i18n="feat-app1-p">Top-100 total 24h volume, Bull &amp; Bear Sentiment Gauge with 24h momentum trend, volume share donut ring, and Top Movers (gainers &amp; losers) across Binance, Bybit, OKX, KuCoin, MEXC, Gate.io, Kraken, and Coinbase.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v4M9 16v4"/><rect x="7" y="8" width="4" height="8" rx="1"/><path d="M17 2v5M17 15v7"/><rect x="15" y="7" width="4" height="8" rx="1"/></svg>
-            </div>
-            <h3 data-i18n="feat-app2-h">Candlestick Charts &amp; Drawing Tools</h3>
-            <p data-i18n="feat-app2-p">11 timeframes (1m to 1M), MA50, MA200, EMA20, Bollinger Bands, RSI, MACD, Volume, interactive Crosshair, trend lines, horizontal levels, rectangles, arrows, brush, ruler tool, and instant chart image sharing.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon iris" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>
-            </div>
-            <h3 data-i18n="feat-app3-h">Order Book, Depth &amp; Live Trades</h3>
-            <p data-i18n="feat-app3-p">Direct WebSocket trade tape with buy/sell pressure bar, live Bid/Ask Order Book with custom price grouping precision, and interactive Market Depth wall visualization with adjustable zoom.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon mint" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
-            </div>
-            <h3 data-i18n="feat-app4-h">Portfolio &amp; Read-Only API Sync</h3>
-            <p data-i18n="feat-app4-p">Track coins manually or auto-sync balances via Read-Only API keys on Binance, Bybit, and MEXC (AES-256 local Android Keystore encryption), complete with pure PnL charts, Asset Landscape, and Privacy Mode.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
-            </div>
-            <h3 data-i18n="feat-app5-h">Crypto Converter &amp; Calculator</h3>
-            <p data-i18n="feat-app5-p">Instant pair conversion powered by live exchange prices, built-in memory calculator (M+, MR, MC), quick 50% / 100% buttons, clipboard copy, and cross-exchange pair lookup.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon gold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h5"/></svg>
-            </div>
-            <h3 data-i18n="feat-app6-h">Crypto News, YouTube &amp; Alerts</h3>
-            <p data-i18n="feat-app6-p">Curate RSS news feeds and crypto YouTube channels with inline video playback, favorites, watch history, background news checks, target Price Alerts, and a New Exchange Listing Radar.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--accent-gold);" aria-hidden="true"></span><span data-i18n="feat-sec3-eyebrow">Tailored to You</span></div>
-          <h2 class="section-title" data-i18n="feat-sec3-title">Deep Customization &amp; Free vs VIP</h2>
-        </div>
-
-        <div class="grid-2">
-          <article class="card">
-            <h3 style="margin-bottom:18px;" data-i18n="feat-cust-h">Complete Visual Control</h3>
-            <ul class="check-list">
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-cust-li1">Adjustable transparency, custom RGBA color picker, or your own photo background</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-cust-li2">Custom border color, stroke width, corner radius, and neon glow intensity</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-cust-li3">Dynamic price color gradient, timestamp format (with/without seconds), and decimal precision</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-cust-li4">Light, Dark, and System app themes plus live widget preview while editing</span></li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3 style="margin-bottom:18px;" data-i18n="feat-vip-h">Free Version &amp; Optional VIP</h3>
-            <ul class="check-list">
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-vip-li1">Free: 8 exchanges, 10 widget styles, Float Window, Live Wallpaper, charts, depth, converter, and manual portfolio (ad-supported)</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-vip-li2">VIP Access: completely removes ads throughout the entire application</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-vip-li3">VIP Extras: Line Pro widget, automatic Read-Only API balance sync, and extended news source limits</span></li>
-              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-vip-li4">Flexible Google Play plans: Monthly, Half-Year (3-day free trial), or Yearly (7-day free trial)</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="next-step-bar">
-          <div>
-            <h2 data-i18n="ns-feat-title">Ready to set up your first widget?</h2>
-            <p data-i18n="ns-feat-sub">Step-by-step installation guide and battery optimization tips for Xiaomi, Samsung, Pixel, and Huawei.</p>
+  <main id="main" class="doc-page">
+    <div class="container">
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="Page navigation">
+          <div class="doc-toc">
+            <p class="doc-toc-title" data-i18n="doc-on-page">On this page</p>
+            <nav>
+              <a href="#widgets"><span>01</span> <em style="font-style:normal;" data-i18n="ftoc-1">Widget Catalog (13)</em></a>
+              <a href="#workspace"><span>02</span> <em style="font-style:normal;" data-i18n="ftoc-2">Inside the App</em></a>
+              <a href="#customization"><span>03</span> <em style="font-style:normal;" data-i18n="ftoc-3">Visual Customization</em></a>
+              <a href="#plans"><span>04</span> <em style="font-style:normal;" data-i18n="ftoc-4">Free vs VIP</em></a>
+            </nav>
           </div>
-          <div class="btn-group">
-            <a href="setup.html" class="btn btn-primary" data-i18n="nav-setup">How to Setup</a>
-            <a href="faq.html" class="btn btn-secondary" data-i18n="nav-faq">FAQ</a>
+          <div class="doc-side-box">
+            <p data-i18n="doc-quick-nav">Related</p>
+            <div class="doc-side-links">
+              <a href="/#live-demo"><span data-i18n="side-demo">Live Widget Demo</span><span>→</span></a>
+              <a href="setup.html"><span data-i18n="nav-setup">How to Setup</span><span>→</span></a>
+              <a href="faq.html"><span data-i18n="nav-faq">FAQ</span><span>→</span></a>
+            </div>
           </div>
-        </div>
+        </aside>
+
+        <article class="doc-card">
+          <header class="doc-header">
+            <div class="dash-kicker">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="feat-eyebrow">Complete Feature Breakdown</span>
+            </div>
+            <h1 data-i18n="feat-h1">Everything to Track Crypto <span class="grad-text nowrap">on Android</span></h1>
+            <p class="doc-lead" data-i18n="feat-lead">11 customizable home screen widgets, an always-on-top floating window, live wallpapers, 8 spot exchanges, technical charting, order book depth, and an encrypted portfolio tracker.</p>
+            <div class="doc-meta">
+              <span class="legal-meta-pill" data-i18n="fmeta-1"><strong>11</strong> Home Widgets</span>
+              <span class="legal-meta-pill" data-i18n="fmeta-2"><strong>2</strong> Live Modes</span>
+              <span class="legal-meta-pill" data-i18n="fmeta-3"><strong>8</strong> Spot Exchanges</span>
+              <span class="legal-meta-pill" data-i18n="fmeta-4"><strong>20</strong> UI Languages</span>
+            </div>
+          </header>
+
+          <section id="widgets" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">01</span><span data-i18n="feat-sec1-title">Home Screen Widgets &amp; Live Surfaces</span></h2>
+            <p class="doc-sec-desc" data-i18n="feat-sec1-sub">Every widget instance is configured independently with its own trading pair, exchange, colors, opacity, background, and refresh rate.</p>
+
+            <div class="doc-filter-bar" role="group" aria-label="Filter widget formats">
+              <button type="button" class="filter-btn active" data-widget-filter="all" aria-pressed="true" data-i18n="wf-all">All (13)</button>
+              <button type="button" class="filter-btn" data-widget-filter="price" aria-pressed="false" data-i18n="wf-price">Price &amp; Charts (5)</button>
+              <button type="button" class="filter-btn" data-widget-filter="market" aria-pressed="false" data-i18n="wf-market">Lists &amp; Market (3)</button>
+              <button type="button" class="filter-btn" data-widget-filter="portfolio" aria-pressed="false" data-i18n="wf-portfolio">Portfolio (3)</button>
+              <button type="button" class="filter-btn" data-widget-filter="live" aria-pressed="false" data-i18n="wf-live">Overlay &amp; Wallpaper (2)</button>
+            </div>
+
+            <div class="doc-grid-2" id="widgetCatalogGrid">
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="price">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">2 × 1</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/compact.webp" alt="Compact 2x1 Android crypto price widget preview" width="396" height="278" loading="lazy">
+                </div>
+                <h3 data-i18n="w-compact-h">Compact</h3>
+                <p data-i18n="w-compact-p">Minimalist price card with coin icon and update timestamp — fits neatly in any free corner of your home screen.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="price">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">5 × 1</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/long24h.webp" alt="Long 24H 5x1 Bitcoin price widget preview with 24h high and low" width="480" height="122" loading="lazy">
+                </div>
+                <h3 data-i18n="w-long-h">Long 24H</h3>
+                <p data-i18n="w-long-p">Wide status strip showing live price, 24h High &amp; Low range, selected exchange badge, and exact refresh time.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="price">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">4 × 1</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/glass.webp" alt="Glass 4x1 frosted glassmorphism crypto widget preview with sparkline" width="480" height="128" loading="lazy">
+                </div>
+                <h3 data-i18n="w-glass-h">Glass</h3>
+                <p data-i18n="w-glass-p">Sleek frosted Glassmorphism card featuring a smooth 24-hour sparkline curve and adaptive text contrast in light or dark mode.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="price">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">5 × 2</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/bigchart.webp" alt="Chart Big 5x2 candlestick chart Android home screen widget preview" width="480" height="286" loading="lazy">
+                </div>
+                <h3 data-i18n="w-bigchart-h">Chart Big</h3>
+                <p data-i18n="w-bigchart-p">Full candlestick or line chart right on your desktop with optional SMA moving average, H/L markers, and selectable timeframe.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="market">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">4 × 1</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/multicoin.webp" alt="Multi-Coin 4x1 multiple cryptocurrency watchlist widget preview" width="480" height="123" loading="lazy">
+                </div>
+                <h3 data-i18n="w-multi-h">Multi-Coin</h3>
+                <p data-i18n="w-multi-p">Monitor multiple crypto pairs in a compact live watchlist or track freshly listed tokens directly on your home screen.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="market">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">5 × 2</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/multipro.webp" alt="Multi-Coin Pro 5x2 widget with 24h sparklines for BTC, ETH, XRP" width="480" height="289" loading="lazy">
+                </div>
+                <h3 data-i18n="w-multipro-h">Multi-Coin Pro (24h)</h3>
+                <p data-i18n="w-multipro-p">Expanded multi-asset board with 24-hour trend sparklines, color-coded momentum, and optional top header bar.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="price">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">5 × 2</span>
+                  <span class="badge-vip">VIP</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/linepro.webp" alt="Line Pro 5x2 VIP 24h trend chart widget preview" width="480" height="288" loading="lazy">
+                </div>
+                <h3 data-i18n="w-linepro-h">Line Pro</h3>
+                <p data-i18n="w-linepro-p">Advanced 24-hour trend line watchlist widget with interactive tap-to-switch chart inspection and tailored visual styling.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="market">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">5 × 2</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/topvol.webp" alt="Top by Volume 5x2 crypto volume leaderboard widget preview" width="480" height="294" loading="lazy">
+                </div>
+                <h3 data-i18n="w-topvol-h">Top by Volume</h3>
+                <p data-i18n="w-topvol-p">Live leaderboard of the most actively traded coins on your chosen exchange with price, 24h volume, and % move.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="portfolio">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">4 × 1</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/wallet.webp" alt="Wallet 4x1 crypto balance and holdings widget preview" width="480" height="124" loading="lazy">
+                </div>
+                <h3 data-i18n="w-wallet-h">Wallet</h3>
+                <p data-i18n="w-wallet-p">Quick overview of total portfolio value and key holdings with one-tap Privacy Mode to mask amounts instantly.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="portfolio">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">5 × 2</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/portpro.webp" alt="Portfolio Pro 5x2 crypto allocation donut ring widget preview" width="480" height="144" loading="lazy">
+                </div>
+                <h3 data-i18n="w-portpro-h">Portfolio Pro</h3>
+                <p data-i18n="w-portpro-p">Rich portfolio widget displaying allocation donut ring, portfolio split, best/worst performers, and one-tap refresh.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="portfolio">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">4 × 2</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/pulse.webp" alt="Portfolio Pulse 4x2 balance, PnL curve, and allocation widget preview" width="480" height="294" loading="lazy">
+                </div>
+                <h3 data-i18n="w-pulse-h">Portfolio Pulse</h3>
+                <p data-i18n="w-pulse-p">Total balance, interactive 24h / ALL PnL performance curve, and allocation ring combined in one clean panel.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="live">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">OVERLAY</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/overlay.webp" alt="Float Window always-on-top crypto price overlay preview" width="433" height="267" loading="lazy">
+                </div>
+                <h3 data-i18n="w-overlay-h">Float Window (Overlay)</h3>
+                <p data-i18n="w-overlay-p">Draggable always-on-top floating price pill visible over any app (browser, chats, games) with customizable scale and statusbar mode.</p>
+              </article>
+
+              <article class="doc-subcard doc-widget-card widget-card" data-widget-cat="live">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge-size">WALLPAPER</span>
+                  <span class="badge-free">FREE</span>
+                </div>
+                <div class="widget-preview-box">
+                  <img src="assets/img/widgets/wallpaper.webp" alt="Crypto Live Wallpaper Android screen preview with live BTC price" width="480" height="194" loading="lazy">
+                </div>
+                <h3 data-i18n="w-wallpaper-h">Crypto Live Wallpaper</h3>
+                <p data-i18n="w-wallpaper-p">Live wallpaper displaying real-time prices and a 24h sparkline over preset gradients or your own photo, with drag-to-position layout.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="workspace" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">02</span><span data-i18n="feat-sec2-title">Pro Sections for Analysis &amp; Control</span></h2>
+            <p class="doc-sec-desc" data-i18n="feat-sec2-sub">Tap any widget to open a full-featured native crypto workspace with live streaming feeds.</p>
+
+            <div class="doc-grid-2">
+              <article class="doc-subcard">
+                <div class="card-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-5 4 3 5-7"/></svg>
+                </div>
+                <h3 data-i18n="feat-app1-h">Market Dashboard &amp; Sentiment</h3>
+                <p data-i18n="feat-app1-p">Top-100 total 24h volume, Bull &amp; Bear Sentiment Gauge with 24h momentum trend, volume share donut ring, and Top Movers across all 8 spot exchanges.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v4M9 16v4"/><rect x="7" y="8" width="4" height="8" rx="1"/><path d="M17 2v5M17 15v7"/><rect x="15" y="7" width="4" height="8" rx="1"/></svg>
+                </div>
+                <h3 data-i18n="feat-app2-h">Candlestick Charts &amp; Drawing Tools</h3>
+                <p data-i18n="feat-app2-p">11 timeframes (1m to 1M), MA50, MA200, EMA20, Bollinger Bands, RSI, MACD, Volume, interactive Crosshair, trend lines, levels, ruler tool, and instant chart share.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon iris" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>
+                </div>
+                <h3 data-i18n="feat-app3-h">Order Book, Depth &amp; Live Trades</h3>
+                <p data-i18n="feat-app3-p">Direct WebSocket trade tape with buy/sell pressure bar, live Bid/Ask Order Book with custom price grouping precision, and interactive Market Depth wall with zoom.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+                </div>
+                <h3 data-i18n="feat-app4-h">Portfolio &amp; Read-Only API Sync</h3>
+                <p data-i18n="feat-app4-p">Track coins manually or auto-sync balances via Read-Only API keys on Binance, Bybit, and MEXC (AES-256 local Android Keystore encryption), with pure PnL charts and Privacy Mode.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
+                </div>
+                <h3 data-i18n="feat-app5-h">Crypto Converter &amp; Calculator</h3>
+                <p data-i18n="feat-app5-p">Instant pair conversion powered by live exchange prices, built-in memory calculator (M+, MR, MC), quick 50% / 100% buttons, clipboard copy, and cross-exchange pair lookup.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon gold" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h5"/></svg>
+                </div>
+                <h3 data-i18n="feat-app6-h">Crypto News, YouTube &amp; Alerts</h3>
+                <p data-i18n="feat-app6-p">Curate RSS news feeds and crypto YouTube channels with inline video playback, favorites, watch history, background news checks, target Price Alerts, and a New Exchange Listing Radar.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="customization" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">03</span><span data-i18n="feat-cust-h">Complete Visual Control</span></h2>
+            <p class="doc-sec-desc" data-i18n="fcust-desc">Every widget includes a real-time editor preview so you see changes before saving to your home screen.</p>
+
+            <div class="doc-subcard">
+              <ul class="check-list">
+                <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-cust-li1">Adjustable transparency, custom RGBA color picker, or your own photo background</span></li>
+                <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-cust-li2">Custom border color, stroke width, corner radius, and neon glow intensity</span></li>
+                <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-cust-li3">Dynamic price color gradient, timestamp format (with/without seconds), and decimal precision</span></li>
+                <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat-cust-li4">Light, Dark, and System app themes plus live widget preview while editing</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="plans" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">04</span><span data-i18n="feat-vip-h">Free Version &amp; Optional VIP</span></h2>
+            <p class="doc-sec-desc" data-i18n="fplans-desc">Almost the entire feature set works free. Optional VIP plans on Google Play include Monthly, Half-Year (3-day trial), and Yearly (7-day trial).</p>
+
+            <div class="legal-table-wrap">
+              <table class="legal-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="tbl-feature">Capability</th>
+                    <th data-i18n="tbl-free">Free</th>
+                    <th data-i18n="tbl-vip">VIP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="tbl-r1">8 Spot Exchanges, Charts, Order Book &amp; Converter</td>
+                    <td><span class="doc-table-check">✓</span></td>
+                    <td><span class="doc-table-check">✓</span></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="tbl-r2">10 Core Widgets + Float Window + Live Wallpaper</td>
+                    <td><span class="doc-table-check">✓</span></td>
+                    <td><span class="doc-table-check">✓</span></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="tbl-r3">Manual Portfolio, PnL, Price &amp; Listing Alerts</td>
+                    <td><span class="doc-table-check">✓</span></td>
+                    <td><span class="doc-table-check">✓</span></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="tbl-r4">Ad-Free Experience</td>
+                    <td><span class="doc-table-dash">—</span></td>
+                    <td><span class="doc-table-vip">VIP</span></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="tbl-r5">Line Pro 5×2 Trend Widget</td>
+                    <td><span class="doc-table-dash">—</span></td>
+                    <td><span class="doc-table-vip">VIP</span></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="tbl-r6">Exchange Read-Only API Balance Auto-Sync</td>
+                    <td><span class="doc-table-dash">—</span></td>
+                    <td><span class="doc-table-vip">VIP</span></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="tbl-r7">Extended RSS &amp; YouTube News Source Limits</td>
+                    <td><span class="doc-table-dash">—</span></td>
+                    <td><span class="doc-table-vip">VIP</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <nav class="doc-footer-nav" aria-label="Next page">
+            <a href="/" class="doc-footer-link">
+              <span data-i18n="doc-prev">Previous</span>
+              <strong>← <em style="font-style:normal;" data-i18n="nav-home">Home</em></strong>
+            </a>
+            <a href="setup.html" class="doc-footer-link next">
+              <span data-i18n="doc-next">Next</span>
+              <strong><em style="font-style:normal;" data-i18n="nav-setup">How to Setup</em> →</strong>
+            </a>
+          </nav>
+        </article>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -442,7 +495,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=11"></script>
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/i18n.js?v=12"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>

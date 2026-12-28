@@ -40,7 +40,7 @@
   <link rel="apple-touch-icon" href="icon-192.png?v=11">
 
   <script>(function(){var d=document.documentElement;d.classList.add('no-transitions');try{var t=localStorage.getItem('siteTheme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}var l=localStorage.getItem('appLang');if(l==='ru'||l==='uk'){d.classList.add('i18n-loading');setTimeout(function(){d.classList.remove('i18n-loading');},300);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=15">
+  <link rel="stylesheet" href="assets/styles.css?v=16">
 
   <script type="application/ld+json">
   {
@@ -103,78 +103,121 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span data-i18n="contact-eyebrow">Get in Touch</span>
-        </div>
-        <h1 data-i18n="contact-h1">Support, Community &amp; <span class="grad-text">Contact</span></h1>
-        <p data-i18n="contact-lead">Found a bug, want to suggest a new exchange or widget layout, or need help configuring your device? We are here to help.</p>
+  <main id="main" class="doc-page">
+    <div class="container">
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="Support navigation">
+          <div class="doc-toc">
+            <p class="doc-toc-title" data-i18n="doc-on-page">On this page</p>
+            <nav>
+              <a href="#channels"><span>01</span> <em style="font-style:normal;" data-i18n="ctoc-1">Support Channels</em></a>
+              <a href="#bug-report"><span>02</span> <em style="font-style:normal;" data-i18n="ctoc-2">Bug Report Checklist</em></a>
+              <a href="#official"><span>03</span> <em style="font-style:normal;" data-i18n="ctoc-3">Store &amp; Legal</em></a>
+            </nav>
+          </div>
+          <div class="doc-side-box">
+            <p data-i18n="doc-quick-nav">Related</p>
+            <div class="doc-side-links">
+              <a href="setup.html"><span data-i18n="nav-setup">How to Setup</span><span>→</span></a>
+              <a href="faq.html"><span data-i18n="nav-faq">FAQ</span><span>→</span></a>
+              <a href="privacy.html"><span data-i18n="footer-link-privacy">Privacy Policy</span><span>→</span></a>
+            </div>
+          </div>
+        </aside>
+
+        <article class="doc-card">
+          <header class="doc-header">
+            <div class="dash-kicker">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="contact-eyebrow">Get in Touch</span>
+            </div>
+            <h1 data-i18n="contact-h1">Support, Community &amp; <span class="grad-text">Contact</span></h1>
+            <p class="doc-lead" data-i18n="contact-lead">Found a bug, want to suggest a new exchange or widget layout, or need help configuring your device? We are here to help.</p>
+            <div class="doc-meta">
+              <span class="legal-meta-pill">Developer: <strong>maksdev</strong></span>
+              <span class="legal-meta-pill">Telegram: <code>@cryptocoinwidget</code></span>
+              <span class="legal-meta-pill">Email: <code>support@cryptocoinwidget.com</code></span>
+            </div>
+          </header>
+
+          <section id="channels" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">01</span><span data-i18n="ctoc-1">Support Channels</span></h2>
+            <p class="doc-sec-desc" data-i18n="cchan-desc">Choose Telegram for community discussions and quick updates, or email for bug reports and billing inquiries.</p>
+
+            <div class="doc-grid-2">
+              <article class="doc-subcard">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </div>
+                <h3 data-i18n="c-tg-h">Telegram Community</h3>
+                <p style="margin-bottom:18px;" data-i18n="c-tg-p">Release announcements, feature discussions, and quick community feedback with the developer.</p>
+                <a href="https://t.me/cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="c-tg-btn">Open @cryptocoinwidget</a>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                </div>
+                <h3 data-i18n="c-mail-h">Support Email</h3>
+                <p style="margin-bottom:18px;" data-i18n="c-mail-p">For technical issues, bug reports, VIP billing questions, and business inquiries.</p>
+                <div class="btn-group">
+                  <a href="mailto:support@cryptocoinwidget.com" class="btn btn-primary" data-i18n="c-mail-btn">Send Email</a>
+                  <button type="button" class="btn btn-secondary" data-copy-text="support@cryptocoinwidget.com" data-i18n="c-mail-copy">Copy Email</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="bug-report" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">02</span><span data-i18n="bug-title">How to Speed Up Technical Support</span></h2>
+            <p class="doc-sec-desc" data-i18n="bug-sub">When reporting a bug or background update issue by email, please include these 4 quick details (the "Contact Support" button inside the app fills them in automatically):</p>
+
+            <div class="doc-subcard">
+              <ul class="check-list">
+                <li><span class="check-icon">1</span><span data-i18n="bug-1">Phone model and Android version (e.g., Xiaomi 14, HyperOS / Android 15)</span></li>
+                <li><span class="check-icon">2</span><span data-i18n="bug-2">CryptoCoin Widget app version (shown at the bottom of the Help screen)</span></li>
+                <li><span class="check-icon">3</span><span data-i18n="bug-3">Widget type and selected exchange / trading pair</span></li>
+                <li><span class="check-icon">4</span><span data-i18n="bug-4">Brief description of the issue or a screenshot</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="official" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">03</span><span data-i18n="ctoc-3">Store &amp; Legal</span></h2>
+            <div class="doc-grid-2" style="margin-top:16px;">
+              <article class="doc-subcard">
+                <div class="card-icon brand-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg>
+                </div>
+                <h3 data-i18n="c-play-h">Google Play Store</h3>
+                <p style="margin-bottom:18px;" data-i18n="c-play-p">Official Android listing, version release notes, and user reviews.</p>
+                <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="c-play-btn">View on Google Play</a>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon gold" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <h3 data-i18n="c-priv-h">Privacy Policy</h3>
+                <p style="margin-bottom:18px;" data-i18n="c-priv-p">YouTube API Services compliance, data caching &amp; retention rules, and full privacy commitments.</p>
+                <a href="privacy.html" class="btn btn-secondary" data-i18n="c-priv-btn">Read Privacy Policy</a>
+              </article>
+            </div>
+          </section>
+
+          <nav class="doc-footer-nav" aria-label="Previous page">
+            <a href="faq.html" class="doc-footer-link">
+              <span data-i18n="doc-prev">Previous</span>
+              <strong>← <em style="font-style:normal;" data-i18n="nav-faq">FAQ</em></strong>
+            </a>
+            <a href="privacy.html" class="doc-footer-link next">
+              <span data-i18n="footer-col-legal">Legal</span>
+              <strong><em style="font-style:normal;" data-i18n="footer-link-privacy">Privacy Policy</em> →</strong>
+            </a>
+          </nav>
+        </article>
       </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="grid-2">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-            </div>
-            <h3 data-i18n="c-tg-h">Telegram Community</h3>
-            <p style="margin-bottom:20px;" data-i18n="c-tg-p">Release announcements, feature discussions, and quick community feedback with the developer.</p>
-            <a href="https://t.me/cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="c-tg-btn">Open @cryptocoinwidget</a>
-          </article>
-
-          <article class="card">
-            <div class="card-icon mint" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-            </div>
-            <h3 data-i18n="c-mail-h">Support Email</h3>
-            <p style="margin-bottom:20px;" data-i18n="c-mail-p">For technical issues, bug reports, VIP billing questions, and business inquiries.</p>
-            <div class="btn-group">
-              <a href="mailto:support@cryptocoinwidget.com" class="btn btn-primary" data-i18n="c-mail-btn">Send Email</a>
-              <button type="button" class="btn btn-secondary" data-copy-text="support@cryptocoinwidget.com" data-i18n="c-mail-copy">Copy Email</button>
-            </div>
-            <p style="margin-top:14px;font-family:var(--font-mono);font-size:0.86rem;color:var(--accent-aqua);">support@cryptocoinwidget.com</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon brand-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg>
-            </div>
-            <h3 data-i18n="c-play-h">Google Play Store</h3>
-            <p style="margin-bottom:20px;" data-i18n="c-play-p">Official Android listing, version release notes, and user reviews.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="c-play-btn">View on Google Play</a>
-          </article>
-
-          <article class="card">
-            <div class="card-icon gold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3 data-i18n="c-priv-h">Privacy Policy</h3>
-            <p style="margin-bottom:20px;" data-i18n="c-priv-p">YouTube API Services compliance, data caching &amp; retention rules, and full privacy commitments.</p>
-            <a href="privacy.html" class="btn btn-secondary" data-i18n="c-priv-btn">Read Privacy Policy</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="card" style="max-width:860px;margin:0 auto;padding:34px;">
-          <h2 style="margin:0 0 12px;font-size:1.45rem;" data-i18n="bug-title">How to Speed Up Technical Support</h2>
-          <p style="margin-bottom:20px;color:var(--text-secondary);" data-i18n="bug-sub">When reporting a bug or background update issue by email, please include these 4 quick details (the "Contact Support" button inside the app fills them in automatically):</p>
-          <ul class="check-list">
-            <li><span class="check-icon">1</span><span data-i18n="bug-1">Phone model and Android version (e.g., Xiaomi 14, HyperOS / Android 15)</span></li>
-            <li><span class="check-icon">2</span><span data-i18n="bug-2">CryptoCoin Widget app version (shown at the bottom of the Help screen)</span></li>
-            <li><span class="check-icon">3</span><span data-i18n="bug-3">Widget type and selected exchange / trading pair</span></li>
-            <li><span class="check-icon">4</span><span data-i18n="bug-4">Brief description of the issue or a screenshot</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -221,7 +264,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=11"></script>
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/i18n.js?v=12"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>
