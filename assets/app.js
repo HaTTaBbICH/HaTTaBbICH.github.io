@@ -777,7 +777,7 @@
         return;
       }
 
-      const threshold = 135;
+      const threshold = Math.min(260, Math.round(window.innerHeight * 0.28));
       let matched = items[0].id;
       for (let i = 0; i < items.length; i++) {
         if (items[i].section.getBoundingClientRect().top <= threshold) {
