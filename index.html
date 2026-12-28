@@ -44,7 +44,7 @@
   <link rel="apple-touch-icon" href="icon-192.png?v=11">
 
   <script>(function(){var d=document.documentElement;d.classList.add('no-transitions');try{var t=localStorage.getItem('siteTheme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}var l=localStorage.getItem('appLang');if(l==='ru'||l==='uk'){d.classList.add('i18n-loading');setTimeout(function(){d.classList.remove('i18n-loading');},300);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=16">
+  <link rel="stylesheet" href="assets/styles.css?v=17">
 
   <script type="application/ld+json">
   {
@@ -146,10 +146,16 @@
           <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UK</button>
         </div>
 
-        <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="nav-cta">
-          <span class="play-badge-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg></span>
-          <span data-i18n="nav-download">Google Play</span>
-        </a>
+        <div class="nav-play-wrap">
+          <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            <span class="play-badge-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg></span>
+            <span data-i18n="nav-download">Google Play</span>
+          </a>
+          <div class="qr-popover nav-qr-popover" aria-hidden="true">
+            <img src="qr_code.png" alt="QR code to install CryptoCoin Widget on Google Play" width="130" height="130">
+            <span data-i18n="home-qr-caption">Scan to install</span>
+          </div>
+        </div>
 
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -172,102 +178,116 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="dash-hero-wrap">
-      <div class="container">
-        <div class="dash-hero-frame">
-          <div class="dash-hero-main">
-            <div>
-              <div class="dash-kicker">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                <span data-i18n="home-eyebrow">Android 7.0+ · No Account Needed · Free Download</span>
-              </div>
+  <main id="main" class="doc-page">
+    <div class="container">
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="Home navigation">
+          <div class="doc-toc">
+            <p class="doc-toc-title" data-i18n="doc-on-page">On this page</p>
+            <nav>
+              <a href="#overview"><span>01</span> <em style="font-style:normal;" data-i18n="htoc-1">Overview</em></a>
+              <a href="#live-demo"><span>02</span> <em style="font-style:normal;" data-i18n="htoc-2">Live Widget Demo</em></a>
+              <a href="#showcase"><span>03</span> <em style="font-style:normal;" data-i18n="htoc-3">App Screens</em></a>
+              <a href="#reliability"><span>04</span> <em style="font-style:normal;" data-i18n="htoc-4">Key Highlights</em></a>
+            </nav>
+          </div>
+          <div class="doc-side-box">
+            <p data-i18n="doc-quick-nav">Related</p>
+            <div class="doc-side-links">
+              <a href="features.html"><span data-i18n="nav-features">Features</span><span>→</span></a>
+              <a href="setup.html"><span data-i18n="nav-setup">How to Setup</span><span>→</span></a>
+              <a href="faq.html"><span data-i18n="nav-faq">FAQ</span><span>→</span></a>
+              <a href="contact.html"><span data-i18n="nav-contact">Contact</span><span>→</span></a>
+            </div>
+          </div>
+        </aside>
 
-              <h1 class="dash-hero-title" data-i18n="home-h1">Live Crypto Prices <span class="grad-text">Right on Your Home Screen</span></h1>
+        <article class="doc-card">
+          <section id="overview" class="doc-section">
+            <div class="home-doc-hero">
+              <div>
+                <div class="dash-kicker">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  <span data-i18n="home-eyebrow">Android 7.0+ · No Account Needed · Free Download</span>
+                </div>
 
-              <p class="dash-hero-lead" data-i18n="home-lead">Track Bitcoin (BTC), Ethereum (ETH), Solana (SOL) &amp; altcoins with 11 customizable home screen widgets, live wallpapers, floating window, candlestick charts, order book depth, and portfolio tracker across 8 exchanges.</p>
+                <h1 class="home-doc-title" data-i18n="home-h1">Live Crypto Prices <span class="grad-text">Right on Your Home Screen</span></h1>
 
-              <div class="btn-group">
-                <div class="play-btn-wrap">
-                  <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="gp-badge-btn">
+                <p class="home-doc-lead" data-i18n="home-lead">Track Bitcoin (BTC), Ethereum (ETH), Solana (SOL) &amp; altcoins with 11 customizable home screen widgets, live wallpapers, floating window, candlestick charts, order book depth, and portfolio tracker across 8 exchanges.</p>
+
+                <div class="btn-group">
+                  <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="gp-badge-btn mobile-only-play">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg>
                     <span class="gp-badge-text">
                       <span class="gp-sub" data-i18n="gp-get-it">GET IT ON</span>
                       <span class="gp-main">Google Play</span>
                     </span>
                   </a>
-                  <div class="qr-popover" aria-hidden="true">
-                    <img src="qr_code.png" alt="QR code to install CryptoCoin Widget on Google Play" width="130" height="130">
-                    <span data-i18n="home-qr-caption">Scan to install</span>
+
+                  <a href="#live-demo" class="btn btn-primary" data-i18n="home-cta-demo">Try Live Demo</a>
+                  <a href="features.html" class="btn btn-secondary" data-i18n="home-cta-features">Explore Features</a>
+                </div>
+
+                <div class="dash-hero-metrics">
+                  <div class="metric-item">
+                    <strong data-i18n="metric-1-val">11 + 2</strong>
+                    <span data-i18n="metric-1-lbl">Widgets, Overlay &amp; Live Wallpaper</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong data-i18n="metric-2-val">8 Exchanges</strong>
+                    <span data-i18n="metric-2-lbl">Direct spot market feeds</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong data-i18n="metric-3-val">20 Languages</strong>
+                    <span data-i18n="metric-3-lbl">Light &amp; Dark adaptive UI</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong data-i18n="metric-4-val">AES-256</strong>
+                    <span data-i18n="metric-4-lbl">Local Keystore encryption</span>
                   </div>
                 </div>
-
-                <a href="#live-demo" class="btn btn-secondary" data-i18n="home-cta-demo">Try Live Demo</a>
               </div>
 
-              <div class="dash-hero-metrics">
-                <div class="metric-item">
-                  <strong data-i18n="metric-1-val">11 + 2</strong>
-                  <span data-i18n="metric-1-lbl">Widgets, Overlay &amp; Live Wallpaper</span>
-                </div>
-                <div class="metric-item">
-                  <strong data-i18n="metric-2-val">8 Exchanges</strong>
-                  <span data-i18n="metric-2-lbl">Direct spot market feeds</span>
-                </div>
-                <div class="metric-item">
-                  <strong data-i18n="metric-3-val">20 Languages</strong>
-                  <span data-i18n="metric-3-lbl">Light &amp; Dark adaptive UI</span>
-                </div>
-                <div class="metric-item">
-                  <strong data-i18n="metric-4-val">AES-256</strong>
-                  <span data-i18n="metric-4-lbl">Local Keystore encryption</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-visual">
-              <div class="phone-aura" aria-hidden="true"></div>
-              <div class="phone-frame">
-                <div class="phone-bezel">
-                  <div class="phone-screen">
-                    <img src="assets/img/screen-widgets-1.webp" alt="CryptoCoin Widget home screen showcase showing Multi-Coin, Glass sparkline, Portfolio Pulse, and Long 24H widgets on Android" width="460" height="1026" fetchpriority="high">
+              <div class="hero-visual">
+                <div class="phone-aura" aria-hidden="true"></div>
+                <div class="phone-frame home-doc-phone">
+                  <div class="phone-bezel">
+                    <div class="phone-screen">
+                      <img src="assets/img/screen-widgets-1.webp" alt="CryptoCoin Widget home screen showcase showing Multi-Coin, Glass sparkline, Portfolio Pulse, and Long 24H widgets on Android" width="460" height="1026" fetchpriority="high">
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div class="dash-hero-exchanges" aria-label="Supported cryptocurrency exchanges">
-            <div class="exchange-label" data-i18n="exchanges-label">Direct integration with 8 leading spot exchanges</div>
-            <div class="exchange-grid">
-              <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/binance.webp" alt="Binance logo" width="24" height="24"></span><span>BINANCE</span></div>
-              <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/bybit.webp" alt="Bybit logo" width="24" height="24"></span><span>BYBIT</span></div>
-              <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/okx.webp" alt="OKX logo" width="24" height="24"></span><span>OKX</span></div>
-              <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/kucoin.webp" alt="KuCoin logo" width="24" height="24"></span><span>KUCOIN</span></div>
-              <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/mexc.webp" alt="MEXC logo" width="24" height="24"></span><span>MEXC</span></div>
-              <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/gateio.webp" alt="Gate.io logo" width="24" height="24"></span><span>GATE.IO</span></div>
-              <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/kraken.webp" alt="Kraken logo" width="24" height="24"></span><span>KRAKEN</span></div>
-              <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/coinbase.webp" alt="Coinbase logo" width="24" height="24"></span><span>COINBASE</span></div>
+            <div class="home-doc-exchanges" aria-label="Supported cryptocurrency exchanges">
+              <div class="exchange-label" data-i18n="exchanges-label">Direct integration with 8 leading spot exchanges</div>
+              <div class="exchange-grid">
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/binance.webp" alt="Binance logo" width="24" height="24"></span><span>BINANCE</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/bybit.webp" alt="Bybit logo" width="24" height="24"></span><span>BYBIT</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/okx.webp" alt="OKX logo" width="24" height="24"></span><span>OKX</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/kucoin.webp" alt="KuCoin logo" width="24" height="24"></span><span>KUCOIN</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/mexc.webp" alt="MEXC logo" width="24" height="24"></span><span>MEXC</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/gateio.webp" alt="Gate.io logo" width="24" height="24"></span><span>GATE.IO</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/kraken.webp" alt="Kraken logo" width="24" height="24"></span><span>KRAKEN</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="assets/img/exchanges/coinbase.webp" alt="Coinbase logo" width="24" height="24"></span><span>COINBASE</span></div>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </section>
 
-    <section class="dash-section anchor-section" id="live-demo">
-      <div class="container">
-        <div class="dash-sec-head">
-          <div>
-            <h2 class="dash-sec-title"><span class="legal-num">01</span><span data-i18n="studio-title">Try the Widget <span class="grad-text">Live</span></span></h2>
-            <p class="dash-sec-sub" data-i18n="studio-sub">Powered by live Binance WebSocket streams — switch coins, visual theme, and background opacity.</p>
-          </div>
-          <span class="dash-live-pill">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span data-i18n="ticker-live">Binance Live</span>
-          </span>
-        </div>
+          <section id="live-demo" class="doc-section">
+            <div class="dash-sec-head">
+              <div>
+                <h2 class="doc-sec-h2"><span class="legal-num">02</span><span data-i18n="studio-title">Try the Widget <span class="grad-text">Live</span></span></h2>
+                <p class="doc-sec-desc" style="margin-bottom:0;" data-i18n="studio-sub">Powered by live Binance WebSocket streams — switch coins, visual theme, and background opacity.</p>
+              </div>
+              <span class="dash-live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="ticker-live">Binance Live</span>
+              </span>
+            </div>
 
-        <div class="studio-shell">
+            <div class="studio-shell home-doc-studio">
           <div class="studio-stage">
             <div class="studio-stage-label">
               <span class="live-dot" aria-hidden="true"></span>
@@ -318,30 +338,28 @@
             <p class="studio-note" data-i18n="studio-note">Inside the Android app you can customize even further: custom gallery background image, corner radius, border thickness, neon glow power, price color gradients, and decimal precision.</p>
           </div>
         </div>
-      </div>
-    </section>
+          </section>
 
-    <section class="dash-section anchor-section" id="showcase">
-      <div class="container">
-        <div class="dash-sec-head">
-          <div>
-            <h2 class="dash-sec-title"><span class="legal-num">02</span><span data-i18n="show-title">An All-in-One Crypto Suite <span class="grad-sky">in Your Pocket</span></span></h2>
-            <p class="dash-sec-sub" data-i18n="show-sub">Inspect real screenshots from the app: home screen widgets, candlestick charts, order book depth, portfolio PnL, and converter.</p>
-          </div>
-          <a href="features.html" class="subtle-link" data-i18n="home-show-all">All 13 widget formats &amp; Free vs VIP →</a>
-        </div>
-
-        <div class="dash-showcase-frame">
-          <div class="dash-showcase-bar">
-            <div class="showcase-tabs" role="tablist" aria-label="App feature screenshots">
-              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="widgets" data-i18n="tab-widgets">Home Widgets</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="market" data-i18n="tab-market">Market Pulse</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="charts" data-i18n="tab-charts">Pro Charts</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="depth" data-i18n="tab-depth">Book &amp; Depth</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="portfolio" data-i18n="tab-portfolio">Portfolio</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools" data-i18n="tab-tools">Converter &amp; Picker</button>
+          <section id="showcase" class="doc-section">
+            <div class="dash-sec-head">
+              <div>
+                <h2 class="doc-sec-h2"><span class="legal-num">03</span><span data-i18n="show-title">An All-in-One Crypto Suite <span class="grad-sky">in Your Pocket</span></span></h2>
+                <p class="doc-sec-desc" style="margin-bottom:0;" data-i18n="show-sub">Inspect real screenshots from the app: home screen widgets, candlestick charts, order book depth, portfolio PnL, and converter.</p>
+              </div>
+              <a href="features.html" class="subtle-link" data-i18n="home-show-all">All 13 widget formats &amp; Free vs VIP →</a>
             </div>
-          </div>
+
+            <div class="dash-showcase-frame home-doc-showcase">
+              <div class="dash-showcase-bar">
+                <div class="showcase-tabs" role="tablist" aria-label="App feature screenshots">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="widgets" data-i18n="tab-widgets">Home Widgets</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="market" data-i18n="tab-market">Market Pulse</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="charts" data-i18n="tab-charts">Pro Charts</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="depth" data-i18n="tab-depth">Book &amp; Depth</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="portfolio" data-i18n="tab-portfolio">Portfolio</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools" data-i18n="tab-tools">Converter &amp; Picker</button>
+                </div>
+              </div>
 
         <div class="showcase-panel active" data-panel="widgets" role="tabpanel">
           <div class="showcase-media">
@@ -477,76 +495,53 @@
             </ul>
           </div>
         </div>
-        </div>
+            </div>
+          </section>
+
+          <section id="reliability" class="doc-section">
+            <h2 class="doc-sec-h2"><span class="legal-num">04</span><span data-i18n="why-title">Engineered for Daily Use</span></h2>
+            <p class="doc-sec-desc" data-i18n="why-sub">Pure native Android performance, exact financial math, and respectful battery management.</p>
+
+            <div class="home-doc-trust">
+              <article class="doc-subcard">
+                <div class="card-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3 data-i18n="why-1-h">Smart Battery Control</h3>
+                <p data-i18n="why-1-p">Standard WorkManager scheduling, configurable overnight Quiet Hours, plus an optional second-level Aggressive Mode when you need maximum speed.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <h3 data-i18n="why-2-h">Privacy &amp; Security First</h3>
+                <p data-i18n="why-2-p">No account required to track markets. Optional Read-Only exchange API keys are encrypted locally on your phone with Android Keystore (AES-256).</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon gold" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9l4-6z"/><path d="M2 9h20M10 3l-2 6 4 13 4-13-2-6"/></svg>
+                </div>
+                <h3 data-i18n="why-6-h">Free to Start + Optional VIP</h3>
+                <p data-i18n="why-6-p">Almost every widget style, chart indicator, and all 8 exchanges work free. Optional VIP removes ads and unlocks Pro API sync and Line Pro.</p>
+              </article>
+            </div>
+          </section>
+
+          <nav class="doc-footer-nav" aria-label="Next page">
+            <a href="setup.html" class="doc-footer-link">
+              <span data-i18n="setup-eyebrow">Step-by-Step Guide</span>
+              <strong><em style="font-style:normal;" data-i18n="nav-setup">How to Setup</em> →</strong>
+            </a>
+            <a href="features.html" class="doc-footer-link next">
+              <span data-i18n="doc-next">Next</span>
+              <strong><em style="font-style:normal;" data-i18n="nav-features">Features</em> →</strong>
+            </a>
+          </nav>
+        </article>
       </div>
-    </section>
-
-    <section class="dash-section" id="reliability">
-      <div class="container">
-        <div class="dash-sec-head">
-          <div>
-            <h2 class="dash-sec-title"><span class="legal-num">03</span><span data-i18n="why-title">Engineered for Daily Use</span></h2>
-            <p class="dash-sec-sub" data-i18n="why-sub">Pure native Android performance, exact financial math, and respectful battery management.</p>
-          </div>
-        </div>
-
-        <div class="trust-strip">
-          <div class="trust-item">
-            <div class="card-icon mint" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <div>
-              <h3 data-i18n="why-1-h">Smart Battery Control</h3>
-              <p data-i18n="why-1-p">Standard WorkManager scheduling, configurable overnight Quiet Hours, plus an optional second-level Aggressive Mode when you need maximum speed.</p>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <div>
-              <h3 data-i18n="why-2-h">Privacy &amp; Security First</h3>
-              <p data-i18n="why-2-p">No account required to track markets. Optional Read-Only exchange API keys are encrypted locally on your phone with Android Keystore (AES-256).</p>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <div class="card-icon gold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9l4-6z"/><path d="M2 9h20M10 3l-2 6 4 13 4-13-2-6"/></svg>
-            </div>
-            <div>
-              <h3 data-i18n="why-6-h">Free to Start + Optional VIP</h3>
-              <p data-i18n="why-6-p">Almost every widget style, chart indicator, and all 8 exchanges work free. Optional VIP removes ads and unlocks Pro API sync and Line Pro.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="dash-dir-grid">
-          <a href="setup.html" class="dash-dir-card">
-            <div>
-              <strong data-i18n="nav-setup">How to Setup</strong>
-              <span data-i18n="dir-setup-desc">1-minute widget setup &amp; Xiaomi / Samsung battery tips</span>
-            </div>
-            <span class="dash-dir-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="faq.html" class="dash-dir-card">
-            <div>
-              <strong data-i18n="nav-faq">FAQ</strong>
-              <span data-i18n="dir-faq-desc">Answers on battery, AES-256 API keys, Free vs VIP</span>
-            </div>
-            <span class="dash-dir-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="contact.html" class="dash-dir-card">
-            <div>
-              <strong data-i18n="nav-contact">Contact</strong>
-              <span data-i18n="dir-contact-desc">Telegram community, email support &amp; privacy docs</span>
-            </div>
-            <span class="dash-dir-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -597,7 +592,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=12"></script>
+  <script src="assets/i18n.js?v=13"></script>
   <script src="assets/app.js?v=14"></script>
 </body>
 </html>
