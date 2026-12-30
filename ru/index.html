@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BEPJN4PE6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BEPJN4PE6N');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoCoin Widget — Виджет курса Биткоина и крипты Android</title>
+  <meta name="description" content="Живые курсы Биткоина (BTC), ETH и альткоинов на рабочем столе Android. 11 крипто-виджетов, живые обои, плавающее окно, графики и портфель с 8 криптобирж.">
+  <meta name="keywords" content="crypto widget android, bitcoin price widget, crypto home screen tracker, ethereum solana widget, binance bybit okx widget, crypto portfolio widget, android live crypto wallpaper, floating crypto ticker">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="maksdev">
+
+  <link rel="canonical" href="https://cryptocoinwidget.com/ru/">
+  <link rel="alternate" hreflang="en" href="https://cryptocoinwidget.com/">
+  <link rel="alternate" hreflang="ru" href="https://cryptocoinwidget.com/ru/">
+  <link rel="alternate" hreflang="uk" href="https://cryptocoinwidget.com/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://cryptocoinwidget.com/">
+  <meta property="og:site_name" content="CryptoCoin Widget">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:title" content="CryptoCoin Widget — Виджеты курса Биткоина, графики и портфель для Android">
+  <meta property="og:description" content="Живые курсы Биткоина (BTC), ETH и альткоинов на рабочем столе Android. 11 крипто-виджетов, живые обои, плавающее окно, графики и портфель с 8 криптобирж.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cryptocoinwidget.com/ru/">
+  <meta property="og:image" content="https://cryptocoinwidget.com/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CryptoCoin Widget Android home screen widgets and market dashboard preview">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AppCryptoWidget">
+  <meta name="twitter:title" content="CryptoCoin Widget — Живые крипто-виджеты и графики на Android">
+  <meta name="twitter:description" content="Живые курсы Биткоина (BTC), ETH и альткоинов на рабочем столе Android. 11 крипто-виджетов, живые обои, плавающее окно, графики и портфель с 8 криптобирж.">
+  <meta name="twitter:image" content="https://cryptocoinwidget.com/assets/img/og-cover.png">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#060911">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=11">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=11">
+  <link rel="apple-touch-icon" href="/icon-192.png?v=11">
+
+  <script>(function(){var d=document.documentElement;d.classList.add('no-transitions');try{var t=localStorage.getItem('siteTheme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/styles.css?v=21">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://cryptocoinwidget.com/#organization",
+        "name": "CryptoCoin Widget (maksdev)",
+        "url": "https://cryptocoinwidget.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cryptocoinwidget.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "email": "support@cryptocoinwidget.com",
+        "sameAs": [
+          "https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget",
+          "https://t.me/cryptocoinwidget",
+          "https://x.com/AppCryptoWidget"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cryptocoinwidget.com/#website",
+        "url": "https://cryptocoinwidget.com/ru/",
+        "name": "CryptoCoin Widget",
+        "publisher": {
+          "@id": "https://cryptocoinwidget.com/#organization"
+        },
+        "inLanguage": "ru"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://cryptocoinwidget.com/#app",
+        "name": "CryptoCoin Widget",
+        "operatingSystem": "Android 7.0+",
+        "applicationCategory": "FinanceApplication",
+        "softwareVersion": "1.8.27",
+        "url": "https://cryptocoinwidget.com/ru/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget",
+        "image": "https://cryptocoinwidget.com/assets/img/og-cover.png",
+        "screenshot": [
+          "https://cryptocoinwidget.com/assets/img/screen-widgets-1.webp",
+          "https://cryptocoinwidget.com/assets/img/screen-market.webp",
+          "https://cryptocoinwidget.com/assets/img/screen-chart.webp",
+          "https://cryptocoinwidget.com/assets/img/screen-depth.webp",
+          "https://cryptocoinwidget.com/assets/img/screen-wallet.webp"
+        ],
+        "featureList": [
+          "11 customizable Android home screen widget styles",
+          "Always-on-top Float Window price overlay",
+          "Crypto Live Wallpaper with 24h sparkline",
+          "8 spot exchanges: Binance, Bybit, OKX, KuCoin, MEXC, Gate.io, Kraken, Coinbase",
+          "Interactive candlestick charts with MA50, MA200, EMA20, Bollinger Bands, RSI, MACD & drawing tools",
+          "Live WebSocket Order Book, Market Depth & Trade Tape",
+          "Portfolio tracker with PnL history, Privacy Mode & AES-256 encrypted Read-Only API sync",
+          "Price Alerts, New Listing Radar, Crypto Converter & RSS/YouTube News"
+        ],
+        "description": "Живые курсы Биткоина (BTC), ETH и альткоинов на рабочем столе Android. 11 крипто-виджетов, живые обои, плавающее окно, графики и портфель с 8 криптобирж.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://cryptocoinwidget.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ru/" class="brand" aria-label="CryptoCoin Widget Home">
+        <img src="/assets/img/app-icon.webp?v=11" alt="CryptoCoin Widget Android app icon" width="36" height="36">
+        <span>CryptoCoin Widget</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/ru/" class="active" data-i18n="nav-home">Главная</a>
+        <a href="/ru/features.html" data-i18n="nav-features">Возможности</a>
+        <a href="/ru/setup.html" data-i18n="nav-setup">Установка</a>
+        <a href="/ru/faq.html" data-i18n="nav-faq">FAQ</a>
+        <a href="/ru/contact.html" data-i18n="nav-contact">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Toggle light and dark theme" aria-pressed="false" title="Switch to Light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UK</button>
+        </div>
+
+        <div class="nav-play-wrap">
+          <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            <span class="play-badge-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg></span>
+            <span data-i18n="nav-download">Google Play</span>
+          </a>
+          <div class="qr-popover nav-qr-popover" aria-hidden="true">
+            <img src="/qr_code.png" alt="QR code to install CryptoCoin Widget on Google Play" width="130" height="130">
+            <span data-i18n="home-qr-caption">Сканируйте для установки</span>
+          </div>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="Mobile navigation">
+        <a href="/ru/" class="active" data-i18n="nav-home">Главная</a>
+        <a href="/ru/features.html" data-i18n="nav-features">Возможности</a>
+        <a href="/ru/setup.html" data-i18n="nav-setup">Установка</a>
+        <a href="/ru/faq.html" data-i18n="nav-faq">FAQ</a>
+        <a href="/ru/contact.html" data-i18n="nav-contact">Контакты</a>
+      </nav>
+      <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+        <span class="play-badge-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg></span>
+        <span data-i18n="home-cta-play">Скачать в Google Play</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="ticker-strip" aria-label="Live spot cryptocurrency prices">
+    <div class="ticker-strip-inner">
+      <div class="ticker-status">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span data-i18n="ticker-live">Binance Live</span>
+      </div>
+      <div class="ticker-items">
+        <div class="ticker-item"><span class="ticker-sym"><img class="ticker-coin-ico" src="/assets/img/coins/btc.svg" alt="Bitcoin (BTC)" width="18" height="18">BTC</span><span class="ticker-price" data-ticker-price="BTCUSDT">$--</span><span class="ticker-chg up" data-ticker-chg="BTCUSDT">--%</span></div>
+        <div class="ticker-item"><span class="ticker-sym"><img class="ticker-coin-ico" src="/assets/img/coins/eth.svg" alt="Ethereum (ETH)" width="18" height="18">ETH</span><span class="ticker-price" data-ticker-price="ETHUSDT">$--</span><span class="ticker-chg up" data-ticker-chg="ETHUSDT">--%</span></div>
+        <div class="ticker-item"><span class="ticker-sym"><img class="ticker-coin-ico" src="/assets/img/coins/sol.svg" alt="Solana (SOL)" width="18" height="18">SOL</span><span class="ticker-price" data-ticker-price="SOLUSDT">$--</span><span class="ticker-chg up" data-ticker-chg="SOLUSDT">--%</span></div>
+        <div class="ticker-item"><span class="ticker-sym"><img class="ticker-coin-ico" src="/assets/img/coins/bnb.svg" alt="BNB" width="18" height="18">BNB</span><span class="ticker-price" data-ticker-price="BNBUSDT">$--</span><span class="ticker-chg up" data-ticker-chg="BNBUSDT">--%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="doc-page">
+    <div class="container">
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="Home navigation">
+          <div class="doc-toc">
+            <p class="doc-toc-title" data-i18n="doc-on-page">На этой странице</p>
+            <nav>
+              <a href="#overview" data-i18n="htoc-1">Обзор</a>
+              <a href="#live-demo" data-i18n="htoc-2">Живое демо виджета</a>
+              <a href="#showcase" data-i18n="htoc-3">Экраны приложения</a>
+              <a href="#reliability" data-i18n="htoc-4">Главные плюсы</a>
+            </nav>
+          </div>
+          <div class="doc-side-box">
+            <p data-i18n="doc-quick-nav">Разделы рядом</p>
+            <div class="doc-side-links">
+              <a href="/ru/features.html"><span data-i18n="nav-features">Возможности</span><span>→</span></a>
+              <a href="/ru/setup.html"><span data-i18n="nav-setup">Установка</span><span>→</span></a>
+              <a href="/ru/faq.html"><span data-i18n="nav-faq">FAQ</span><span>→</span></a>
+              <a href="/ru/contact.html"><span data-i18n="nav-contact">Контакты</span><span>→</span></a>
+            </div>
+          </div>
+        </aside>
+
+        <article class="doc-card">
+          <section id="overview" class="doc-section">
+            <div class="home-doc-hero">
+              <div>
+                <div class="dash-kicker">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  <span data-i18n="home-eyebrow">Android 7.0+ · Без регистрации · Бесплатная загрузка</span>
+                </div>
+
+                <h1 class="home-doc-title" data-i18n="home-h1">Живые курсы криптовалют <span class="grad-text">прямо на рабочем столе</span></h1>
+
+                <p class="home-doc-lead" data-i18n="home-lead">Отслеживайте Bitcoin (BTC), Ethereum (ETH), Solana (SOL) и альткоины: 11 стилей виджетов, живые обои, плавающее окно, свечные графики, стакан заявок и трекер портфеля с 8 бирж.</p>
+
+                <div class="btn-group">
+                  <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="gp-badge-btn mobile-only-play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg>
+                    <span class="gp-badge-text">
+                      <span class="gp-sub" data-i18n="gp-get-it">ДОСТУПНО В</span>
+                      <span class="gp-main">Google Play</span>
+                    </span>
+                  </a>
+
+                  <a href="#live-demo" class="btn btn-primary" data-i18n="home-cta-demo">Попробовать демо</a>
+                  <a href="/ru/features.html" class="btn btn-secondary" data-i18n="home-cta-features">Все возможности</a>
+                </div>
+
+                <div class="dash-hero-metrics">
+                  <div class="metric-item">
+                    <strong data-i18n="metric-1-val">11 + 2</strong>
+                    <span data-i18n="metric-1-lbl">Виджетов, Overlay и Live-обои</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong data-i18n="metric-2-val">8 бирж</strong>
+                    <span data-i18n="metric-2-lbl">Прямой спот-поток</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong data-i18n="metric-3-val">20 языков</strong>
+                    <span data-i18n="metric-3-lbl">Светлая и тёмная темы</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong data-i18n="metric-4-val">AES-256</strong>
+                    <span data-i18n="metric-4-lbl">Локальное шифрование ключей</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-visual">
+                <div class="phone-aura" aria-hidden="true"></div>
+                <div class="phone-frame home-doc-phone">
+                  <div class="phone-bezel">
+                    <div class="phone-screen">
+                      <img src="/assets/img/screen-widgets-1.webp?v=22" alt="CryptoCoin Widget home screen showcase with Portfolio Pulse, Big Candlestick Chart, Glass sparkline, Compact, Multi-Coin, and statusbar overlay on Android" width="540" height="1202" fetchpriority="high">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-doc-exchanges" aria-label="Supported cryptocurrency exchanges">
+              <div class="exchange-label" data-i18n="exchanges-label">Прямая интеграция с 8 ведущими спотовыми биржами</div>
+              <div class="exchange-grid">
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="/assets/img/exchanges/binance.webp" alt="Binance logo" width="24" height="24"></span><span>BINANCE</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="/assets/img/exchanges/bybit.webp" alt="Bybit logo" width="24" height="24"></span><span>BYBIT</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="/assets/img/exchanges/okx.webp" alt="OKX logo" width="24" height="24"></span><span>OKX</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="/assets/img/exchanges/kucoin.webp" alt="KuCoin logo" width="24" height="24"></span><span>KUCOIN</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="/assets/img/exchanges/mexc.webp" alt="MEXC logo" width="24" height="24"></span><span>MEXC</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="/assets/img/exchanges/gateio.webp" alt="Gate.io logo" width="24" height="24"></span><span>GATE.IO</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="/assets/img/exchanges/kraken.webp" alt="Kraken logo" width="24" height="24"></span><span>KRAKEN</span></div>
+                <div class="ex-item"><span class="ex-logo-wrap"><img src="/assets/img/exchanges/coinbase.webp" alt="Coinbase logo" width="24" height="24"></span><span>COINBASE</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="live-demo" class="doc-section">
+            <div class="dash-sec-head">
+              <div>
+                <h2 class="doc-sec-h2" data-i18n="studio-title">Попробуйте виджет <span class="grad-text">вживую</span></h2>
+                <p class="doc-sec-desc" style="margin-bottom:0;" data-i18n="studio-sub">Данные обновляются в реальном времени через Binance WebSocket — прямо как на рабочем столе вашего смартфона. Переключайте монеты, тему и прозрачность.</p>
+              </div>
+              <span class="dash-live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="ticker-live">Binance Live</span>
+              </span>
+            </div>
+
+            <div class="studio-shell home-doc-studio">
+          <div class="studio-stage">
+            <div class="studio-stage-label">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="ticker-live">Binance Live</span>
+              <span style="opacity:0.45;">·</span>
+              <span data-i18n="studio-stage-lbl">Превью на рабочем столе</span>
+            </div>
+
+            <div class="demo-widget-wrap" id="demoWidgetCard" aria-live="polite"></div>
+          </div>
+
+          <div class="studio-controls">
+            <div class="control-group">
+              <label data-i18n="studio-lbl-format">Формат виджета</label>
+              <div class="pill-select">
+                <button type="button" class="pill-opt active" data-studio-format="glass">Glass 4×1</button>
+                <button type="button" class="pill-opt" data-studio-format="long24h">Long 24H 5×1</button>
+                <button type="button" class="pill-opt" data-studio-format="linepro">Line Pro 5×2</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label data-i18n="studio-lbl-pair">Торговая пара</label>
+              <div class="pill-select">
+                <button type="button" class="pill-opt active" data-studio-coin="BTCUSDT">BTC/USDT</button>
+                <button type="button" class="pill-opt" data-studio-coin="ETHUSDT">ETH/USDT</button>
+                <button type="button" class="pill-opt" data-studio-coin="SOLUSDT">SOL/USDT</button>
+                <button type="button" class="pill-opt" data-studio-coin="BNBUSDT">BNB/USDT</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label data-i18n="studio-lbl-theme">Тема оформления</label>
+              <div class="pill-select">
+                <button type="button" class="pill-opt active" data-studio-theme="dark" data-i18n="studio-style-dark">Тёмная</button>
+                <button type="button" class="pill-opt" data-studio-theme="light" data-i18n="studio-style-light">Светлая</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="studioOpacity">
+                <span data-i18n="studio-lbl-opacity">Прозрачность фона</span>
+                <span id="studioOpacityVal" style="color:var(--accent-aqua);font-family:var(--font-mono);">82%</span>
+              </label>
+              <input type="range" id="studioOpacity" class="studio-range" min="35" max="100" value="82">
+            </div>
+
+            <p class="studio-note" data-i18n="studio-note">В приложении доступно ещё больше настроек: своё фото на фон, радиус скругления, сила неонового свечения, градиент цвета цены и точность знаков после запятой.</p>
+          </div>
+        </div>
+          </section>
+
+          <section id="showcase" class="doc-section">
+            <div class="dash-sec-head">
+              <div>
+                <h2 class="doc-sec-h2" data-i18n="show-title">Полный крипто-инструментарий <span class="grad-sky">в одном приложении</span></h2>
+                <p class="doc-sec-desc" style="margin-bottom:0;" data-i18n="show-sub">Смотрите реальные экраны приложения: от виджетов на рабочем столе до свечных графиков, стакана заявок, портфеля и конвертера.</p>
+              </div>
+              <a href="/ru/features.html" class="subtle-link" data-i18n="home-show-all">Все 13 форматов виджетов и Free vs VIP →</a>
+            </div>
+
+            <div class="dash-showcase-frame home-doc-showcase">
+              <div class="dash-showcase-bar">
+                <div class="showcase-tabs" role="tablist" aria-label="App feature screenshots">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="widgets" data-i18n="tab-widgets">Виджеты</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="market" data-i18n="tab-market">Рынок</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="charts" data-i18n="tab-charts">Графики Pro</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="depth" data-i18n="tab-depth">Стакан и сделки</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="portfolio" data-i18n="tab-portfolio">Портфель</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools" data-i18n="tab-tools">Конвертер и новости</button>
+                </div>
+              </div>
+
+        <div class="showcase-panel active" data-panel="widgets" role="tabpanel">
+          <div class="showcase-media">
+            <div class="phone-frame sm">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-widgets-2.webp?v=22" alt="In-app widget styles picker featuring Line Pro, Glass, Portfolio Pro, and Portfolio Pulse" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+            <div class="phone-frame sm">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-widgets-3.webp?v=22" alt="Float Window overlay, Live Wallpaper, Compact, Long 24H, Wallet, and Multi-Coin widget formats" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <span class="eyebrow" data-i18n="panel-widgets-badge">11 стилей + Overlay + Обои</span>
+            <h3 data-i18n="panel-widgets-h3">Цены, графики и портфель без единого лишнего нажатия</h3>
+            <p data-i18n="panel-widgets-p">Размещайте сколько угодно независимых виджетов на рабочем столе: каждый со своей биржей, монетой, темой и интервалом обновления.</p>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-widgets-li1">Компактные (2×1), Long 24H (5×1), Glass (4×1) и большой свечной график (5×2)</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-widgets-li2">Multi-Coin, Multi-Coin Pro, Top-100 по объёму и виджеты портфеля Pulse / Pro</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-widgets-li3">Плавающее окно (Float Window) поверх любых приложений и живые крипто-обои</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-panel" data-panel="market" role="tabpanel">
+          <div class="showcase-media">
+            <div class="phone-frame">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-market.webp?v=22" alt="Market dashboard with Top-100 volume, Bullish Sentiment gauge, and Top Movers" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <span class="eyebrow" data-i18n="panel-market-badge">Обзор 8 бирж</span>
+            <h3 data-i18n="panel-market-h3">Пульс рынка и индекс настроений в реальном времени</h3>
+            <p data-i18n="panel-market-p">Мгновенно переключайтесь между Binance, Bybit, OKX, KuCoin, MEXC, Gate.io, Kraken и Coinbase и следите за лидерами дня.</p>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-market-li1">Индикатор настроения рынка (Быки / Медведи) и тренд за 24 часа</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-market-li2">Top-100 по объёму торгов, распределение объёма и лидеры роста/падения</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-market-li3">Фильтрация избранных пар, быстрая сортировка и переход в приложение биржи</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-panel" data-panel="charts" role="tabpanel">
+          <div class="showcase-media">
+            <div class="phone-frame">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-chart.webp?v=22" alt="Interactive BTC/USDT candlestick chart with MA50, MA200, Volume, RSI, and MACD indicators" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <span class="eyebrow" data-i18n="panel-charts-badge">Технический анализ</span>
+            <h3 data-i18n="panel-charts-h3">Свечные графики с индикаторами и рисованием</h3>
+            <p data-i18n="panel-charts-p">Анализируйте рынок с телефона так же удобно, как в терминале: от минутных скальпинг-таймфреймов до месячных трендов.</p>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-charts-li1">11 таймфреймов: от 1 мин до 1 месяца, перекрестие (Crosshair) и OHLC</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-charts-li2">Индикаторы: MA50, MA200, EMA20, Bollinger Bands, RSI, MACD и объём</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-charts-li3">Инструменты рисования (тренд, уровни, прямоугольник, линейка) и экспорт графика</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-panel" data-panel="depth" role="tabpanel">
+          <div class="showcase-media">
+            <div class="phone-frame sm">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-depth.webp?v=22" alt="Real-time WebSocket Order Book and interactive Market Depth chart" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+            <div class="phone-frame sm">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-trades.webp?v=22" alt="Live WebSocket trade feed showing buy and sell market pressure" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <span class="eyebrow" data-i18n="panel-depth-badge">WebSocket-поток</span>
+            <h3 data-i18n="panel-depth-h3">Лента сделок, стакан заявок и глубина рынка</h3>
+            <p data-i18n="panel-depth-p">Следите за потоком ордеров, перевесом покупателей/продавцов и плотностями в стакане без задержек.</p>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-depth-li1">Интерактивный график глубины рынка (Depth Chart) с настраиваемым масштабом</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-depth-li2">Стакан Bid/Ask с гибкой группировкой шага цены</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-depth-li3">Лента живых сделок и шкала давления Buy / Sell в реальном времени</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-panel" data-panel="portfolio" role="tabpanel">
+          <div class="showcase-media">
+            <div class="phone-frame">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-wallet.webp?v=22" alt="Crypto portfolio tracker with PnL performance chart, allocation ring, and 24h asset movers" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <span class="eyebrow" data-i18n="panel-portfolio-badge">Умный трекер активов</span>
+            <h3 data-i18n="panel-portfolio-h3">Портфель, чистый PnL и карта активов</h3>
+            <p data-i18n="panel-portfolio-p">Ведите учёт вручную или подключите Read-Only API синхронизацию с Binance, Bybit или MEXC.</p>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-portfolio-li1">График PnL без искажений от пополнений и выводов + визуальный Asset Landscape</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-portfolio-li2">Privacy Mode: скрытие сумм в одно нажатие на всех экранах и виджетах</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-portfolio-li3">API-ключи шифруются локально (AES-256 / Android Keystore) и не покидают телефон</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-panel" data-panel="tools" role="tabpanel">
+          <div class="showcase-media">
+            <div class="phone-frame sm">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-converter.webp?v=22" alt="Built-in cryptocurrency converter and calculator with live exchange rates" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+            <div class="phone-frame sm">
+              <div class="phone-bezel"><div class="phone-screen">
+                <img src="/assets/img/screen-news.webp?v=22" alt="Crypto News and YouTube channels feed with built-in inline video player" width="540" height="1202" loading="lazy">
+              </div></div>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <span class="eyebrow" data-i18n="panel-tools-badge">Удобные инструменты</span>
+            <h3 data-i18n="panel-tools-h3">Конвертер, калькулятор, новости и алерты</h3>
+            <p data-i18n="panel-tools-p">Всё, что нужно крипто-пользователю каждый день, собрано в одном лёгком приложении без лишнего шума.</p>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-tools-li1">Крипто-конвертер с памятью (M+/MR/MC) и быстрыми кнопками 50% / 100%</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-tools-li2">Price Alerts (целевые цены) и радар новых листингов на биржах</span></li>
+              <li><span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="panel-tools-li3">Лента крипто-новостей (RSS) и YouTube-каналов с встроенным плеером</span></li>
+            </ul>
+          </div>
+        </div>
+            </div>
+          </section>
+
+          <section id="reliability" class="doc-section">
+            <h2 class="doc-sec-h2" data-i18n="why-title">Продумано для ежедневной работы</h2>
+            <p class="doc-sec-desc" data-i18n="why-sub">Нативный Android-интерфейс, точные расчёты без погрешностей и бережное отношение к заряду батареи.</p>
+
+            <div class="home-doc-trust">
+              <article class="doc-subcard">
+                <div class="card-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3 data-i18n="why-1-h">Умная работа с батареей</h3>
+                <p data-i18n="why-1-p">Стандартные обновления через WorkManager, настраиваемые «Тихие часы» на ночь и опциональный секундный режим, когда нужен максимум скорости.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <h3 data-i18n="why-2-h">Приватность и безопасность</h3>
+                <p data-i18n="why-2-p">Для просмотра цен аккаунт не нужен. Read-Only ключи портфеля шифруются локально на устройстве через Android Keystore (AES-256).</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon gold" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9l4-6z"/><path d="M2 9h20M10 3l-2 6 4 13 4-13-2-6"/></svg>
+                </div>
+                <h3 data-i18n="why-6-h">Бесплатный старт + VIP</h3>
+                <p data-i18n="why-6-p">Почти весь арсенал виджетов, графиков и 8 бирж доступен бесплатно. Опциональный VIP убирает рекламу и открывает Pro-синхронизацию.</p>
+              </article>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/ru/" class="brand">
+            <img src="/assets/img/app-icon.webp?v=11" alt="CryptoCoin Widget" width="36" height="36" loading="lazy">
+            <span>CryptoCoin Widget</span>
+          </a>
+          <p class="footer-desc" data-i18n="footer-desc">Криптовалютные виджеты реального времени, графики, стакан заявок и трекер портфеля для смартфонов и планшетов Android.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer-col-product">Приложение</h4>
+          <ul>
+            <li><a href="/ru/" data-i18n="nav-home">Главная</a></li>
+            <li><a href="/ru/features.html" data-i18n="nav-features">Возможности</a></li>
+            <li><a href="/ru/setup.html" data-i18n="nav-setup">Установка</a></li>
+            <li><a href="https://www.youtube.com/watch?v=raF1g8S3oRk" target="_blank" rel="noopener noreferrer" data-i18n="footer-link-yt">Демо на YouTube</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" data-i18n="footer-link-play">Скачать в Google Play</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer-col-support">Поддержка</h4>
+          <ul>
+            <li><a href="/ru/faq.html" data-i18n="nav-faq">FAQ</a></li>
+            <li><a href="/ru/contact.html" data-i18n="nav-contact">Контакты</a></li>
+            <li><a href="https://t.me/cryptocoinwidget" target="_blank" rel="noopener noreferrer" data-i18n="footer-link-tg">Telegram-сообщество</a></li>
+            <li><a href="https://x.com/AppCryptoWidget" target="_blank" rel="noopener noreferrer" data-i18n="footer-link-x">X (Twitter)</a></li>
+            <li><a href="mailto:support@cryptocoinwidget.com" data-i18n="footer-link-email">Написать в поддержку</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer-col-legal">Документы</h4>
+          <ul>
+            <li><a href="/privacy.html" data-i18n="footer-link-privacy">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer-copy">© 2026 CryptoCoin Widget (maksdev). Все права защищены.</span>
+        <span data-i18n="footer-disclaimer">Рыночные данные поступают напрямую из публичных API бирж. Приложение является независимым инструментом и не аффилировано с Binance или другими биржами.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/i18n.js?v=14"></script>
+  <script src="/assets/app.js?v=18"></script>
+</body>
+</html>

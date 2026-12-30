@@ -3,10 +3,10 @@
 
   const SYMBOLS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT'];
   const COIN_META = {
-    BTCUSDT: { base: 'BTC', quote: 'USDT', label: 'BTC/USDT', iconSrc: 'assets/img/coins/btc.svg', fallbackPrice: 49800, fallbackChg: 0.72, fallbackHigh: 50450, fallbackLow: 48920, fallbackVol: 1420000000, curve: [491,493,492,495,494,497,499,496,498,500,499,501,498,497,499,498,498] },
-    ETHUSDT: { base: 'ETH', quote: 'USDT', label: 'ETH/USDT', iconSrc: 'assets/img/coins/eth.svg', fallbackPrice: 1580, fallbackChg: 0.54, fallbackHigh: 1612, fallbackLow: 1548, fallbackVol: 610000000, curve: [155,156,155,157,156,158,159,157,158,160,159,161,159,158,159,158,158] },
-    SOLUSDT: { base: 'SOL', quote: 'USDT', label: 'SOL/USDT', iconSrc: 'assets/img/coins/sol.svg', fallbackPrice: 60.4, fallbackChg: 1.15, fallbackHigh: 61.9, fallbackLow: 58.8, fallbackVol: 280000000, curve: [59.1,59.4,59.2,59.7,59.5,60.0,60.3,59.9,60.2,60.6,60.4,60.9,60.5,60.3,60.6,60.5,60.4] },
-    BNBUSDT: { base: 'BNB', quote: 'USDT', label: 'BNB/USDT', iconSrc: 'assets/img/coins/bnb.svg', fallbackPrice: 468.5, fallbackChg: 0.42, fallbackHigh: 474.0, fallbackLow: 461.2, fallbackVol: 195000000, curve: [463,464,463,466,465,467,469,468,469,471,470,472,470,469,470,469,468.5] }
+    BTCUSDT: { base: 'BTC', quote: 'USDT', label: 'BTC/USDT', iconSrc: '/assets/img/coins/btc.svg', fallbackPrice: 49800, fallbackChg: 0.72, fallbackHigh: 50450, fallbackLow: 48920, fallbackVol: 1420000000, curve: [491,493,492,495,494,497,499,496,498,500,499,501,498,497,499,498,498] },
+    ETHUSDT: { base: 'ETH', quote: 'USDT', label: 'ETH/USDT', iconSrc: '/assets/img/coins/eth.svg', fallbackPrice: 1580, fallbackChg: 0.54, fallbackHigh: 1612, fallbackLow: 1548, fallbackVol: 610000000, curve: [155,156,155,157,156,158,159,157,158,160,159,161,159,158,159,158,158] },
+    SOLUSDT: { base: 'SOL', quote: 'USDT', label: 'SOL/USDT', iconSrc: '/assets/img/coins/sol.svg', fallbackPrice: 60.4, fallbackChg: 1.15, fallbackHigh: 61.9, fallbackLow: 58.8, fallbackVol: 280000000, curve: [59.1,59.4,59.2,59.7,59.5,60.0,60.3,59.9,60.2,60.6,60.4,60.9,60.5,60.3,60.6,60.5,60.4] },
+    BNBUSDT: { base: 'BNB', quote: 'USDT', label: 'BNB/USDT', iconSrc: '/assets/img/coins/bnb.svg', fallbackPrice: 468.5, fallbackChg: 0.42, fallbackHigh: 474.0, fallbackLow: 461.2, fallbackVol: 195000000, curve: [463,464,463,466,465,467,469,468,469,471,470,472,470,469,470,469,468.5] }
   };
 
   const BINANCE_HOSTS = [
@@ -356,7 +356,51 @@
     });
   }
 
+  const RADIO_EN_DEFAULTS = {
+    'radio-title': 'Ad-Free Radio',
+    'radio-off': 'Off',
+    'radio-loading': 'Connecting…',
+    'radio-live': 'On Air',
+    'radio-err': 'Unavailable',
+    'radio-sub-fip': 'France · Lounge, Electronic, Jazz',
+    'radio-sub-soma': 'SomaFM · Ambient Chill',
+    'radio-sub-rp': 'Mellow Mix · Ad-Free'
+  };
+
   let currentLang = 'en';
+  let softNavigateFn = null;
+
+  function detectLangFromPath(pathname) {
+    const p = pathname || '/';
+    if (p === '/ru' || p.startsWith('/ru/')) return 'ru';
+    if (p === '/uk' || p.startsWith('/uk/')) return 'uk';
+    return 'en';
+  }
+
+  function buildLangPath(pathname, targetLang) {
+    const valid = ['en', 'ru', 'uk'].includes(targetLang) ? targetLang : 'en';
+    let p = (pathname || '/').replace(/^\/(?:ru|uk)(?=\/|$)/, '') || '/';
+    p = p.replace(/\/index\.html$/i, '/');
+    if (!p.startsWith('/')) p = '/' + p;
+    if (p === '/privacy.html' || p === '/404.html') return p;
+    if (valid === 'en') return p;
+    return '/' + valid + (p === '/' ? '/' : p);
+  }
+
+  function translateRadio(lang) {
+    const wrap = document.getElementById('radioWrap');
+    if (!wrap) return;
+    const valid = ['en', 'ru', 'uk'].includes(lang) ? lang : 'en';
+    const dict = valid !== 'en' && window.CCW_I18N && window.CCW_I18N[valid];
+    wrap.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict && dict[key] !== undefined) {
+        el.textContent = dict[key];
+      } else if (RADIO_EN_DEFAULTS[key] !== undefined) {
+        el.textContent = RADIO_EN_DEFAULTS[key];
+      }
+    });
+  }
 
   function applyTranslations(lang, root) {
     const valid = ['en', 'ru', 'uk'].includes(lang) ? lang : 'en';
@@ -364,6 +408,7 @@
     const scope = root || document;
 
     scope.querySelectorAll('[data-i18n]').forEach((el) => {
+      if (el.closest && el.closest('#radioWrap')) return;
       if (el.dataset.i18nEn === undefined) {
         el.dataset.i18nEn = el.innerHTML;
       }
@@ -374,24 +419,38 @@
         el.innerHTML = dict[key];
       }
     });
+    translateRadio(valid);
   }
 
-  function setLanguage(lang) {
+  function syncLangUI(lang) {
     const valid = ['en', 'ru', 'uk'].includes(lang) ? lang : 'en';
     currentLang = valid;
-    applyTranslations(valid, document);
-
     document.documentElement.lang = valid;
     document.querySelectorAll('.lang-btn').forEach((b) => {
       const active = b.getAttribute('data-lang') === valid;
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', String(active));
     });
-
+    translateRadio(valid);
     try {
       localStorage.setItem('appLang', valid);
     } catch (_) {}
     updateFeedBadge();
+  }
+
+  function setLanguage(lang) {
+    const valid = ['en', 'ru', 'uk'].includes(lang) ? lang : 'en';
+    if (softNavigateFn) {
+      const targetPath = buildLangPath(location.pathname, valid);
+      const curNorm = (location.pathname || '/').replace(/\/index\.html$/i, '/');
+      if (targetPath !== curNorm) {
+        const targetUrl = new URL(targetPath + location.search + location.hash, location.origin);
+        softNavigateFn(targetUrl, true);
+        return;
+      }
+    }
+    applyTranslations(valid, document);
+    syncLangUI(valid);
   }
 
   function bindLangButtons(root) {
@@ -403,22 +462,11 @@
   }
 
   function initLanguage() {
-    let saved = 'en';
-    try {
-      saved = localStorage.getItem('appLang') || 'en';
-    } catch (_) {}
+    const pathLang = (location.protocol === 'http:' || location.protocol === 'https:')
+      ? detectLangFromPath(location.pathname)
+      : (['en', 'ru', 'uk'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
 
-    if (saved !== 'en') {
-      setLanguage(saved);
-    } else {
-      currentLang = 'en';
-      document.querySelectorAll('.lang-btn').forEach((b) => {
-        const active = b.getAttribute('data-lang') === 'en';
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-    }
-
+    syncLangUI(pathLang);
     bindLangButtons(document);
   }
 
@@ -494,9 +542,9 @@
   }
 
   function getFeedIcon() {
-    if (activeFeed.mode === 'kraken') return 'assets/img/exchanges/kraken.webp';
-    if (activeFeed.mode === 'binance') return 'assets/img/exchanges/binance.webp';
-    return 'assets/img/app-icon.webp';
+    if (activeFeed.mode === 'kraken') return '/assets/img/exchanges/kraken.webp';
+    if (activeFeed.mode === 'binance') return '/assets/img/exchanges/binance.webp';
+    return '/assets/img/app-icon.webp';
   }
 
   function renderStudio() {
@@ -1078,6 +1126,7 @@
 
     function normalizePath(p) {
       let path = (p || '/').replace(/\/index\.html$/i, '/');
+      if (path === '/ru' || path === '/uk') path += '/';
       if (!path.startsWith('/')) path = '/' + path;
       return path;
     }
@@ -1099,7 +1148,7 @@
       document.querySelectorAll('.nav-links a[href], .mobile-drawer a[href]').forEach((link) => {
         let linkPath = '/';
         try {
-          linkPath = normalizePath(new URL(link.getAttribute('href'), location.origin).pathname);
+          linkPath = normalizePath(new URL(link.getAttribute('href'), location.href).pathname);
         } catch (_) {}
         const active = linkPath === normTarget;
         link.classList.toggle('active', active);
@@ -1111,7 +1160,43 @@
       });
     }
 
-    function syncHeaderControls(doc) {
+    function syncShellAndControls(doc, targetLang) {
+      const nextBrand = doc.querySelector('.site-header .brand');
+      const curBrand = document.querySelector('.site-header .brand');
+      if (nextBrand && curBrand) {
+        curBrand.setAttribute('href', nextBrand.getAttribute('href') || '/');
+      }
+
+      const nextNav = doc.querySelector('.site-header .nav-links');
+      const curNav = document.querySelector('.site-header .nav-links');
+      if (nextNav && curNav) {
+        curNav.innerHTML = nextNav.innerHTML;
+      }
+
+      const nextDrawer = doc.querySelector('#mobileDrawer nav');
+      const curDrawer = document.querySelector('#mobileDrawer nav');
+      if (nextDrawer && curDrawer) {
+        curDrawer.innerHTML = nextDrawer.innerHTML;
+      }
+
+      const nextPlaySpan = doc.querySelector('.site-header .nav-cta [data-i18n]');
+      const curPlaySpan = document.querySelector('.site-header .nav-cta [data-i18n]');
+      if (nextPlaySpan && curPlaySpan) {
+        curPlaySpan.textContent = nextPlaySpan.textContent;
+      }
+
+      const nextQrCap = doc.querySelector('.site-header .nav-qr-popover [data-i18n]');
+      const curQrCap = document.querySelector('.site-header .nav-qr-popover [data-i18n]');
+      if (nextQrCap && curQrCap) {
+        curQrCap.textContent = nextQrCap.textContent;
+      }
+
+      const nextFooter = doc.querySelector('.site-footer');
+      const curFooter = document.querySelector('.site-footer');
+      if (nextFooter && curFooter) {
+        curFooter.innerHTML = nextFooter.innerHTML;
+      }
+
       const hasLangTarget = !!doc.querySelector('.header-actions .lang-switcher');
       let curLangSwitch = document.querySelector('.header-actions .lang-switcher');
       if (hasLangTarget && !curLangSwitch) {
@@ -1121,11 +1206,6 @@
         if (actions && themeBtn) {
           themeBtn.insertAdjacentElement('afterend', imported);
           bindLangButtons(imported);
-          imported.querySelectorAll('.lang-btn').forEach((b) => {
-            const active = b.getAttribute('data-lang') === currentLang;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-pressed', String(active));
-          });
           curLangSwitch = imported;
         }
       }
@@ -1140,7 +1220,6 @@
         const node = savedTicker || document.importNode(targetTicker, true);
         savedTicker = null;
         header.insertAdjacentElement('afterend', node);
-        applyTranslations(currentLang, node);
         SYMBOLS.forEach(renderTickerRow);
         updateFeedBadge();
         initMarketFeed();
@@ -1148,6 +1227,8 @@
         savedTicker = curTicker;
         curTicker.remove();
       }
+
+      syncLangUI(targetLang);
     }
 
     async function fetchHtml(url) {
@@ -1217,7 +1298,8 @@
         const curCanon = document.querySelector('link[rel="canonical"]');
         if (nextCanon && curCanon) curCanon.setAttribute('href', nextCanon.getAttribute('href') || '');
 
-        syncHeaderControls(doc);
+        const targetLang = detectLangFromPath(url.pathname);
+        syncShellAndControls(doc, targetLang);
         syncActiveNav(url.pathname);
         closeMobileDrawer();
 
@@ -1228,10 +1310,6 @@
 
         const importedMain = document.importNode(nextMain, true);
         curMain.replaceWith(importedMain);
-
-        if (currentLang !== 'en') {
-          applyTranslations(currentLang, importedMain);
-        }
 
         mountPage();
 
@@ -1266,6 +1344,8 @@
         if (seq === navSeq) location.href = url.href;
       }
     }
+
+    softNavigateFn = navigateTo;
 
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

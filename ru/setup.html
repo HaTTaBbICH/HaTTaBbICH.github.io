@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BEPJN4PE6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BEPJN4PE6N');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройка CryptoCoin Widget на Android и фикс обновлений</title>
+  <meta name="description" content="Пошаговая инструкция: как добавить виджет криптовалют на рабочий стол Android, включить плавающее окно и убрать заморозку на Xiaomi, Samsung и Huawei.">
+  <meta name="keywords" content="crypto widget setup android, how to add crypto widget, crypto widget not updating xiaomi samsung, android battery optimization widget, live crypto wallpaper setup">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="maksdev">
+
+  <link rel="canonical" href="https://cryptocoinwidget.com/ru/setup.html">
+  <link rel="alternate" hreflang="en" href="https://cryptocoinwidget.com/setup.html">
+  <link rel="alternate" hreflang="ru" href="https://cryptocoinwidget.com/ru/setup.html">
+  <link rel="alternate" hreflang="uk" href="https://cryptocoinwidget.com/uk/setup.html">
+  <link rel="alternate" hreflang="x-default" href="https://cryptocoinwidget.com/setup.html">
+  <meta property="og:site_name" content="CryptoCoin Widget">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:title" content="Как настроить CryptoCoin Widget на Android — инструкция за 1 минуту">
+  <meta property="og:description" content="Пошаговая инструкция: как добавить виджет криптовалют на рабочий стол Android, включить плавающее окно и убрать заморозку на Xiaomi, Samsung и Huawei.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cryptocoinwidget.com/ru/setup.html">
+  <meta property="og:image" content="https://cryptocoinwidget.com/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AppCryptoWidget">
+  <meta name="twitter:title" content="Настройка CryptoCoin Widget и фикс обновлений на Android">
+  <meta name="twitter:description" content="Пошаговая инструкция: как добавить виджет криптовалют на рабочий стол Android, включить плавающее окно и убрать заморозку на Xiaomi, Samsung и Huawei.">
+  <meta name="twitter:image" content="https://cryptocoinwidget.com/assets/img/og-cover.png">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#060911">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=11">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=11">
+  <link rel="apple-touch-icon" href="/icon-192.png?v=11">
+
+  <script>(function(){var d=document.documentElement;d.classList.add('no-transitions');try{var t=localStorage.getItem('siteTheme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/styles.css?v=21">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная",
+            "item": "https://cryptocoinwidget.com/ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Установка",
+            "item": "https://cryptocoinwidget.com/ru/setup.html"
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Add and Configure CryptoCoin Widget on Android",
+        "description": "Step-by-step guide to installing CryptoCoin Widget on your Android home screen and ensuring reliable 24/7 price updates.",
+        "totalTime": "PT2M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Install the app",
+            "text": "Download CryptoCoin Widget from Google Play and open it once to initialize exchanges and trading pairs."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Choose a widget format",
+            "text": "Tap the '+' button inside the app to pin a widget directly, or long-press an empty space on your Android home screen, open Widgets, find CryptoCoin Widget, and drag it onto your screen."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Select exchange and trading pair",
+            "text": "Pick one of the 8 supported exchanges (Binance, Bybit, OKX, KuCoin, MEXC, Gate.io, Kraken, or Coinbase) and select your trading pair such as BTC/USDT."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Customize appearance",
+            "text": "Adjust transparency, background color or gallery photo, corner radius, border stroke, neon glow, price formatting, and light or dark theme with live preview."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Configure update schedule",
+            "text": "Choose standard WorkManager updates (15 minutes to 5 hours) or second-level Aggressive Mode, and optionally set overnight Quiet Hours."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Save and manage anytime",
+            "text": "Tap Save. To edit any widget later, tap the small settings gear icon in the corner of the widget."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ru/" class="brand" aria-label="CryptoCoin Widget Home">
+        <img src="/assets/img/app-icon.webp?v=11" alt="CryptoCoin Widget Android app icon" width="36" height="36">
+        <span>CryptoCoin Widget</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/ru/" data-i18n="nav-home">Главная</a>
+        <a href="/ru/features.html" data-i18n="nav-features">Возможности</a>
+        <a href="/ru/setup.html" class="active" data-i18n="nav-setup">Установка</a>
+        <a href="/ru/faq.html" data-i18n="nav-faq">FAQ</a>
+        <a href="/ru/contact.html" data-i18n="nav-contact">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Toggle light and dark theme" aria-pressed="false" title="Switch to Light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UK</button>
+        </div>
+        <div class="nav-play-wrap">
+          <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            <span class="play-badge-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.232-.995.61-1.336z"/><path fill="#34A853" d="M17.213 8.58L13.793 12 3.61 1.814c.42-.38 1.03-.47 1.576-.162l12.027 6.928z"/><path fill="#FBBC04" d="M21.14 10.84c.88.506.88 1.814 0 2.32l-3.927 2.26L13.793 12l3.42-3.42 3.927 2.26z"/><path fill="#EA4335" d="M13.793 12l3.42 3.42-12.027 6.928c-.546.308-1.156.218-1.576-.162L13.793 12z"/></svg></span>
+            <span data-i18n="nav-download">Google Play</span>
+          </a>
+          <div class="qr-popover nav-qr-popover" aria-hidden="true">
+            <img src="/qr_code.png" alt="QR code to install CryptoCoin Widget on Google Play" width="130" height="130">
+            <span data-i18n="home-qr-caption">Сканируйте для установки</span>
+          </div>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="Mobile navigation">
+        <a href="/ru/" data-i18n="nav-home">Главная</a>
+        <a href="/ru/features.html" data-i18n="nav-features">Возможности</a>
+        <a href="/ru/setup.html" class="active" data-i18n="nav-setup">Установка</a>
+        <a href="/ru/faq.html" data-i18n="nav-faq">FAQ</a>
+        <a href="/ru/contact.html" data-i18n="nav-contact">Контакты</a>
+      </nav>
+      <a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-i18n="home-cta-play">Скачать в Google Play</a>
+    </div>
+  </header>
+
+  <div class="ticker-strip" aria-label="Live spot cryptocurrency prices">
+    <div class="ticker-strip-inner">
+      <div class="ticker-status">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span data-i18n="ticker-live">Binance Live</span>
+      </div>
+      <div class="ticker-items">
+        <div class="ticker-item"><span class="ticker-sym"><img class="ticker-coin-ico" src="/assets/img/coins/btc.svg" alt="BTC" width="18" height="18">BTC</span><span class="ticker-price" data-ticker-price="BTCUSDT">$--</span><span class="ticker-chg up" data-ticker-chg="BTCUSDT">--%</span></div>
+        <div class="ticker-item"><span class="ticker-sym"><img class="ticker-coin-ico" src="/assets/img/coins/eth.svg" alt="ETH" width="18" height="18">ETH</span><span class="ticker-price" data-ticker-price="ETHUSDT">$--</span><span class="ticker-chg up" data-ticker-chg="ETHUSDT">--%</span></div>
+        <div class="ticker-item"><span class="ticker-sym"><img class="ticker-coin-ico" src="/assets/img/coins/sol.svg" alt="SOL" width="18" height="18">SOL</span><span class="ticker-price" data-ticker-price="SOLUSDT">$--</span><span class="ticker-chg up" data-ticker-chg="SOLUSDT">--%</span></div>
+        <div class="ticker-item"><span class="ticker-sym"><img class="ticker-coin-ico" src="/assets/img/coins/bnb.svg" alt="BNB" width="18" height="18">BNB</span><span class="ticker-price" data-ticker-price="BNBUSDT">$--</span><span class="ticker-chg up" data-ticker-chg="BNBUSDT">--%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="doc-page">
+    <div class="container">
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="Guide navigation">
+          <div class="doc-toc">
+            <p class="doc-toc-title" data-i18n="doc-on-page">На этой странице</p>
+            <nav>
+              <a href="#add-widget" data-i18n="stoc-1">Добавить виджет</a>
+              <a href="#background-fix" data-i18n="stoc-2">Стабильность в фоне</a>
+              <a href="#extra-modes" data-i18n="stoc-7">Окно и живые обои</a>
+            </nav>
+          </div>
+          <div class="doc-side-box">
+            <p data-i18n="doc-quick-nav">Разделы рядом</p>
+            <div class="doc-side-links">
+              <a href="/ru/features.html"><span data-i18n="nav-features">Возможности</span><span>→</span></a>
+              <a href="/ru/faq.html"><span data-i18n="nav-faq">FAQ</span><span>→</span></a>
+              <a href="/ru/contact.html"><span data-i18n="nav-contact">Контакты</span><span>→</span></a>
+            </div>
+          </div>
+        </aside>
+
+        <article class="doc-card">
+          <header class="doc-header">
+            <div class="dash-kicker">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="setup-eyebrow">Пошаговое руководство</span>
+            </div>
+            <h1 data-i18n="setup-h1">Как добавить и настроить <span class="grad-text">CryptoCoin Widget</span></h1>
+            <p class="doc-lead" data-i18n="setup-lead">Подробная инструкция по установке виджетов, настройке плавающего окна, живых обоев и стабильной фоновой работы на Android.</p>
+            <div class="doc-meta">
+              <span class="legal-meta-pill" data-i18n="smeta-1">Настройка: <strong>~1 мин</strong></span>
+              <span class="legal-meta-pill">Android <strong>7.0+</strong></span>
+              <span class="legal-meta-pill" data-i18n="smeta-3">В приложении: <strong>Помощь → Оптимизация</strong></span>
+            </div>
+          </header>
+
+          <section id="add-widget" class="doc-section">
+            <h2 class="doc-sec-h2" data-i18n="setup-sec1-title">Добавление виджета на рабочий стол</h2>
+            <p class="doc-sec-desc" data-i18n="setup-sec1-sub">Два удобных способа — прямо из приложения или через стандартное меню Android.</p>
+
+            <div class="doc-grid-2">
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">1</div>
+                <h3 data-i18n="st-1-h">Установите приложение</h3>
+                <p data-i18n="st-1-p">Скачайте CryptoCoin Widget из Google Play и откройте его один раз для инициализации списка бирж и пар.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">2</div>
+                <h3 data-i18n="st-2-h">Выберите виджет (2 способа)</h3>
+                <p data-i18n="st-2-p">Способ А: нажмите кнопку «+» внутри приложения и выберите нужный формат. Способ Б: зажмите пустое место на рабочем столе → «Виджеты» → CryptoCoin Widget и перетащите на экран.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">3</div>
+                <h3 data-i18n="st-3-h">Выберите биржу и пару</h3>
+                <p data-i18n="st-3-p">Откроется экран настройки с живым превью. Выберите одну из 8 бирж (Binance, Bybit, OKX и др.) и введите торговую пару, например BTC/USDT.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">4</div>
+                <h3 data-i18n="st-4-h">Настройте внешний вид</h3>
+                <p data-i18n="st-4-p">Отрегулируйте прозрачность, цвет или картинку фона, радиус углов, рамку, неоновое свечение, формат цены и тему.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">5</div>
+                <h3 data-i18n="st-5-h">Задайте режим обновлений</h3>
+                <p data-i18n="st-5-p">Выберите стандартный интервал (от 15 минут до 5 часов — минимальный расход батареи) или агрессивный режим в секундах. По желанию включите «Тихие часы» на ночь.</p>
+              </article>
+
+              <article class="doc-subcard doc-step-card">
+                <div class="step-num">6</div>
+                <h3 data-i18n="st-6-h">Сохраните и пользуйтесь</h3>
+                <p data-i18n="st-6-p">Нажмите «Сохранить». Позже настройки любого виджета можно изменить, нажав на иконку шестерёнки прямо в углу виджета.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="background-fix" class="doc-section">
+            <h2 class="doc-sec-h2" data-i18n="setup-sec2-title">Если виджет перестал обновляться в фоне</h2>
+            <div class="legal-highlight warn" style="margin-bottom:20px;">
+              <p style="margin:0;color:var(--text-secondary);font-size:0.93rem;line-height:1.62;" data-i18n="setup-sec2-sub">Производители Android (Xiaomi, Samsung, Huawei, Oppo) часто ограничивают фоновые задачи ради экономии батареи. В приложении в разделе «Помощь → Оптимизация» есть прямые кнопки к этим настройкам.</p>
+            </div>
+
+            <div class="doc-grid-2">
+              <article class="doc-subcard doc-oem-item" id="oem-xiaomi">
+                <h3 data-i18n="oem-1-h">Xiaomi / Redmi / POCO (MIUI & HyperOS)</h3>
+                <p data-i18n="oem-1-p">Откройте «О приложении» → включите <strong>Автозапуск</strong> → «Контроль активности» выберите <strong>Нет ограничений</strong>. Если авто-добавление виджета из приложения не срабатывает на старой MIUI — добавьте его вручную через долгое нажатие на рабочий стол.</p>
+              </article>
+
+              <article class="doc-subcard doc-oem-item" id="oem-samsung">
+                <h3 data-i18n="oem-2-h">Samsung (One UI)</h3>
+                <p data-i18n="oem-2-p">Перейдите в Настройки → Приложения → CryptoCoin Widget → Батарея → выберите <strong>Не ограничено</strong>. Также проверьте, чтобы приложение не попало в список «Спящие приложения».</p>
+              </article>
+
+              <article class="doc-subcard doc-oem-item" id="oem-pixel">
+                <h3 data-i18n="oem-3-h">Google Pixel / Stock Android / Motorola</h3>
+                <p data-i18n="oem-3-p">Настройки → Приложения → CryptoCoin Widget → Использование батареи приложения → выберите <strong>Неограниченно</strong>. На Android 13+ разрешите уведомления, если используете алерты или агрессивный режим.</p>
+              </article>
+
+              <article class="doc-subcard doc-oem-item" id="oem-huawei">
+                <h3 data-i18n="oem-4-h">Huawei / Honor / OnePlus / Realme</h3>
+                <p data-i18n="oem-4-p">Отключите автоматическое управление запуском для CryptoCoin Widget и разрешите «Автозапуск», «Косвенный запуск» и «Работа в фоновом режиме».</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="extra-modes" class="doc-section">
+            <h2 class="doc-sec-h2" data-i18n="setup-sec3-title">Плавающее окно и живые обои</h2>
+            <p class="doc-sec-desc" data-i18n="sextra-desc">Два дополнительных живых режима, доступных по кнопке «+» внутри приложения.</p>
+
+            <div class="doc-grid-2">
+              <article class="doc-subcard">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="10" width="7" height="6" rx="1"/></svg>
+                </div>
+                <h3 data-i18n="extra-1-h">Float Window (поверх всех окон)</h3>
+                <p data-i18n="extra-1-p">Нажмите «+» в приложении → «Плавающее окно». Android запросит разрешение «Поверх других приложений» — подтвердите его. После этого мини-виджет с ценой можно свободно перетаскивать по экрану, менять масштаб или временно скрывать.</p>
+              </article>
+
+              <article class="doc-subcard">
+                <div class="card-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 13l2-2 2 2 3-4"/><circle cx="12" cy="18" r="0.8" fill="currentColor"/></svg>
+                </div>
+                <h3 data-i18n="extra-2-h">Crypto Live Wallpaper</h3>
+                <p data-i18n="extra-2-p">Нажмите «+» → «Живые обои». Выберите пару, включите 24ч sparkline, подберите встроенный фон или своё фото из галереи, задайте позицию блока перетаскиванием пальца и нажмите «Установить».</p>
+              </article>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/ru/" class="brand">
+            <img src="/assets/img/app-icon.webp?v=11" alt="CryptoCoin Widget" width="36" height="36" loading="lazy">
+            <span>CryptoCoin Widget</span>
+          </a>
+          <p class="footer-desc" data-i18n="footer-desc">Криптовалютные виджеты реального времени, графики, стакан заявок и трекер портфеля для смартфонов и планшетов Android.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-col-product">Приложение</h4>
+          <ul>
+            <li><a href="/ru/" data-i18n="nav-home">Главная</a></li>
+            <li><a href="/ru/features.html" data-i18n="nav-features">Возможности</a></li>
+            <li><a href="/ru/setup.html" data-i18n="nav-setup">Установка</a></li>
+            <li><a href="https://www.youtube.com/watch?v=raF1g8S3oRk" target="_blank" rel="noopener noreferrer" data-i18n="footer-link-yt">Демо на YouTube</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.maksdev.cryptocoinwidget" target="_blank" rel="noopener noreferrer" data-i18n="footer-link-play">Скачать в Google Play</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-col-support">Поддержка</h4>
+          <ul>
+            <li><a href="/ru/faq.html" data-i18n="nav-faq">FAQ</a></li>
+            <li><a href="/ru/contact.html" data-i18n="nav-contact">Контакты</a></li>
+            <li><a href="https://t.me/cryptocoinwidget" target="_blank" rel="noopener noreferrer" data-i18n="footer-link-tg">Telegram-сообщество</a></li>
+            <li><a href="https://x.com/AppCryptoWidget" target="_blank" rel="noopener noreferrer" data-i18n="footer-link-x">X (Twitter)</a></li>
+            <li><a href="mailto:support@cryptocoinwidget.com" data-i18n="footer-link-email">Написать в поддержку</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-col-legal">Документы</h4>
+          <ul>
+            <li><a href="/privacy.html" data-i18n="footer-link-privacy">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer-copy">© 2026 CryptoCoin Widget (maksdev). Все права защищены.</span>
+        <span data-i18n="footer-disclaimer">Рыночные данные поступают напрямую из публичных API бирж. Приложение является независимым инструментом и не аффилировано с Binance или другими биржами.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/i18n.js?v=14"></script>
+  <script src="/assets/app.js?v=18"></script>
+</body>
+</html>
