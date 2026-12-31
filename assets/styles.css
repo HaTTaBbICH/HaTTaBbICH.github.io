@@ -237,7 +237,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 900;
-  background: rgba(8, 11, 19, 0.86);
+  background: rgba(11, 14, 22, 0.88);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -484,16 +484,16 @@ html[data-theme="light"] .theme-toggle .icon-moon {
 }
 
 body:has(.ticker-strip) .site-header {
-  border-bottom-color: transparent;
+  border-bottom: 0;
   box-shadow: none;
 }
 
 .ticker-strip {
   position: sticky;
   top: var(--nav-h);
-  margin-top: -1px;
+  margin-top: 0;
   z-index: 880;
-  background: linear-gradient(90deg, rgba(8, 11, 19, 0.35) 0%, rgba(8, 11, 19, 0.86) 14%, rgba(8, 11, 19, 0.86) 86%, rgba(8, 11, 19, 0.35) 100%);
+  background: rgba(11, 14, 22, 0.88);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   border: none;
@@ -2998,7 +2998,7 @@ html[data-theme="light"] body::before {
 }
 
 html[data-theme="light"] .site-header {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(248, 250, 252, 0.9);
   border-bottom-color: #e5e7eb;
   box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
 }
@@ -3085,12 +3085,12 @@ html[data-theme="light"] .mobile-drawer {
 }
 
 html[data-theme="light"] body:has(.ticker-strip) .site-header {
-  border-bottom-color: transparent;
+  border-bottom: 0;
   box-shadow: none;
 }
 
 html[data-theme="light"] .ticker-strip {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.9) 14%, rgba(255, 255, 255, 0.9) 86%, rgba(255, 255, 255, 0.45) 100%);
+  background: rgba(248, 250, 252, 0.9);
   border: none;
   box-shadow: none;
 }
